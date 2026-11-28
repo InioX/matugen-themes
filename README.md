@@ -94,6 +94,7 @@
 - [Kitty](#kitty)
 - [Kvantum](#kvantum)
 - [Labwc](#labwc)
+- [Luciole](#luciole) 
 - [Mako](#mako)
 - [MangoWC](#mangowc)
 - [McFly](#mcfly)
@@ -614,7 +615,22 @@ output_path = '~/.config/labwc/themerc-override'
 post_hook = 'labwc -reload'
 # ...
 ```
+### Luciole
 
+Make a new template file and paste the content from [here](./templates/luciole-colors.toml) into the file.
+
+Then replace `/path/to/template/` with the path to your previously create template file.
+
+```toml
+[config]
+# ...
+[templates.luciole]
+input_path = 'path/to/template'
+output_path = '~/.config/luciole/colors.toml'
+# ...
+```
+
+After: Open Luciole > Settings > Appearance > Window > Color Scheme > Automatic
 ### Mako
 
 Make a new template file and paste the content from [here](./templates/mako) into the file.
