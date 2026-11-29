@@ -374,10 +374,10 @@ Then, set the theme in `~/.config/fresh/config.json`:
 }
 ```
 
-> [!NOTE]
-> Fresh reads its theme at startup, so restart Fresh (or use an `init.ts` watcher
-> that calls `editor.reloadAndApplyTheme("matugen")` on file changes) to apply
-> a newly generated theme without a manual restart.
+For live updates without a restart, copy [this `init.ts`](./templates/fresh-init.ts)
+to `~/.config/fresh/init.ts`. It polls `matugen.json` and calls
+`editor.reloadAndApplyTheme()` when the file changes. Requires Fresh 0.4.2 or
+newer. Without it, restart Fresh to apply a newly generated theme.
 
 ### Fuzzel
 
