@@ -82,6 +82,7 @@
 - [Discord (Midnight)](#discord-midnight)
 - [Dunst](#dunst)
 - [Foot](#foot)
+- [Fresh](#fresh)
 - [Fuzzel](#fuzzel)
 - [Ghostty](#ghostty)
 - [Ghostwriter](#ghostwriter)
@@ -349,6 +350,34 @@ Then, add this line to your `~/.config/foot/foot.ini`:
 ```ini
 include=~/.config/foot/foot-colors.ini
 ```
+
+### Fresh
+
+Make a new template file and paste the content from [here](./templates/fresh.json) into the file.
+
+Then replace `/path/to/template/` with the path to your previously created template file.
+
+```toml
+[config]
+# ...
+[templates.fresh]
+input_path  = 'path/to/template'
+output_path = '~/.config/fresh/themes/matugen.json'
+# ...
+```
+
+Then, set the theme in `~/.config/fresh/config.json`:
+
+```json
+{
+  "theme": "matugen.json"
+}
+```
+
+For live updates without a restart, copy [this `init.ts`](./templates/fresh-init.ts)
+to `~/.config/fresh/init.ts`. It polls `matugen.json` and calls
+`editor.reloadAndApplyTheme()` when the file changes. Requires Fresh 0.4.2 or
+newer. Without it, restart Fresh to apply a newly generated theme.
 
 ### Fuzzel
 
