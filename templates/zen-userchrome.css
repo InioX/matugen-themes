@@ -499,3 +499,176 @@ menupopup menuitem[aria-expanded="true"] .menu-iconic-text::after {
   fill: {{colors.on_primary.default.hex}} !important;
   fill-opacity: 1 !important;
 }
+
+@-moz-document url("chrome://browser/content/zen-components/windows/zen-settings-window.xhtml") {
+  :root {
+    --zen-settings-background: {{colors.background.default.hex}} !important;
+    --zen-settings-sidebar-background: {{colors.surface_container.default.hex}} !important;
+    --zen-settings-sidebar-translucent-background: rgba({{colors.surface_container.default.red}}, {{colors.surface_container.default.green}}, {{colors.surface_container.default.blue}}, 0.4) !important;
+    --zen-settings-sticky-background: {{colors.surface_container.default.hex}} !important;
+    --zen-settings-card-background: {{colors.surface_container.default.hex}} !important;
+    --zen-settings-hover-background: {{colors.surface_container_high.default.hex}} !important;
+    --zen-settings-button-background: {{colors.surface_container_high.default.hex}} !important;
+    --zen-settings-button-background-hover: {{colors.surface_container_highest.default.hex}} !important;
+    --zen-settings-primary-background-hover: {{colors.primary.default.hex}} !important;
+    --zen-settings-separator-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.14) !important;
+    --zen-settings-sidebar-border-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.16) !important;
+    --zen-settings-text-color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+    --zen-settings-muted-color: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 80%, {{colors.background.default.hex}} 20%) !important;
+    --zen-settings-subtitle-color: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 80%, {{colors.background.default.hex}} 20%) !important;
+    --zen-settings-win-card-background: {{colors.surface_container.default.hex}} !important;
+    --zen-settings-win-card-border: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.12) !important;
+    --zen-settings-win-tile-background: {{colors.surface_container_high.default.hex}} !important;
+    --zen-settings-win-tile-selected-background: color-mix(in srgb, {{colors.primary.default.hex}} 20%, transparent) !important;
+    --zen-settings-drop-before-shadow: inset 0 2px 0 {{colors.primary.default.hex}} !important;
+    --zen-settings-drop-after-shadow: inset 0 -2px 0 {{colors.primary.default.hex}} !important;
+  }
+
+  .zen-settings-button-primary {
+    background-color: {{colors.primary.default.hex}} !important;
+    color: {{colors.on_primary.default.hex}} !important;
+  }
+
+  .zen-settings-category[aria-selected="true"] {
+    background-color: {{colors.primary.default.hex}} !important;
+    color: {{colors.on_primary.default.hex}} !important;
+  }
+}
+
+.permission-popup-permission-icon::before,
+.permission-popup-boost-icon::before {
+  background-color: {{colors.surface_container_high.default.hex}} !important;
+}
+
+.permission-popup-permission-icon,
+.permission-popup-boost-icon {
+  fill: {{colors.primary.default.hex}} !important;
+}
+
+.zen-permission-popup-boost-editor-button {
+  fill: {{colors.primary.default.hex}} !important;
+}
+
+#zen-site-data-header toolbarbutton {
+  color: {{colors.primary.default.hex}} !important;
+}
+
+#zen-site-data-header toolbarbutton.active {
+  color: {{colors.on_primary.default.hex}} !important;
+}
+
+#zen-site-data-header toolbarbutton.active::before {
+  background-color: {{colors.primary.default.hex}} !important;
+}
+
+#zen-site-data-security-info,
+#zen-site-data-security-info .toolbarbutton-icon,
+#zen-site-data-security-info .toolbarbutton-badge-stack {
+  fill: {{colors.primary.default.hex}} !important;
+}
+
+#zen-site-data-actions,
+#zen-site-data-actions .toolbarbutton-icon,
+#zen-site-data-new-addon-button,
+#zen-site-data-new-addon-button .toolbarbutton-icon {
+  fill: {{colors.primary.default.hex}} !important;
+}
+
+:root {
+  --zenux-bg: {{colors.surface_container.default.hex}} !important;
+  --zenux-surface: {{colors.surface_container.default.hex}} !important;
+  --zenux-surface-hover: {{colors.surface_container_high.default.hex}} !important;
+  --zenux-surface-active: {{colors.surface_container_highest.default.hex}} !important;
+  --zenux-border: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.28) !important;
+  --zenux-border-soft: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.16) !important;
+  --zenux-separator: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.22) !important;
+  --zenux-text: {{colors.on_surface.default.hex}} !important;
+  --zenux-muted: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 80%, {{colors.background.default.hex}} 20%) !important;
+  --zenux-faint: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 80%, {{colors.background.default.hex}} 20%) !important;
+  --zenux-danger: {{colors.error.default.hex}} !important;
+  --zenux-danger-bg: rgba({{colors.error.default.red}}, {{colors.error.default.green}}, {{colors.error.default.blue}}, 0.18) !important;
+  --zenux-muted-bg: {{colors.surface_container_high.default.hex}} !important;
+  --zenux-input-bg: {{colors.background.default.hex}} !important;
+}
+
+menupopup::part(content),
+panel::part(content) {
+  color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+}
+
+#contentAreaContextMenu menuitem:not([_moz-menuactive]):not([aria-expanded="true"]):not([open="true"]):not([_focused="true"]):not([focused="true"]),
+#contentAreaContextMenu menu:not([_moz-menuactive]):not([aria-expanded="true"]):not([open="true"]):not([_focused="true"]):not([focused="true"]),
+menupopup > menuitem.menuitem-iconic:not([_moz-menuactive]):not([aria-expanded="true"]):not([open="true"]):not([_focused="true"]):not([focused="true"]),
+menupopup > menuitem:not(.menuitem-iconic):not([_moz-menuactive]):not([aria-expanded="true"]):not([open="true"]):not([_focused="true"]):not([focused="true"]) {
+  color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+  fill: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+}
+
+menupopup menuitem[_moz-menuactive]:not([disabled]),
+menupopup menu[_moz-menuactive]:not([disabled]) {
+  background-color: {{colors.primary.default.hex}} !important;
+  color: {{colors.on_primary.default.hex}} !important;
+  fill: {{colors.on_primary.default.hex}} !important;
+  stroke: {{colors.on_primary.default.hex}} !important;
+}
+
+#contentAreaContextMenu menuitem[_moz-menuactive],
+#contentAreaContextMenu menuitem[_moz-menuactive] .menu-icon,
+#contentAreaContextMenu menuitem[_moz-menuactive] .menu-iconic-icon {
+  color: {{colors.on_primary.default.hex}} !important;
+  fill: {{colors.on_primary.default.hex}} !important;
+  stroke: {{colors.on_primary.default.hex}} !important;
+}
+
+#contentAreaContextMenu menuitem[_moz-menuactive]::before,
+#contentAreaContextMenu menuitem[_moz-menuactive] > .menu-icon,
+#contentAreaContextMenu menuitem[_moz-menuactive] > .menu-iconic-icon,
+#contentAreaContextMenu menuitem[_moz-menuactive] > .menu-iconic-text {
+  fill: {{colors.on_primary.default.hex}} !important;
+  stroke: {{colors.on_primary.default.hex}} !important;
+}
+
+#contentAreaContextMenu menuitem[_moz-menuactive] > .menu-text,
+#contentAreaContextMenu menuitem[_moz-menuactive] > .menu-iconic-text,
+menupopup menuitem[_moz-menuactive] > .menu-text,
+menupopup menuitem[_moz-menuactive] > .menu-iconic-text {
+  color: {{colors.on_primary.default.hex}} !important;
+}
+
+menupopup menuitem[aria-expanded="true"],
+menupopup menu[aria-expanded="true"],
+menupopup menuitem[open="true"],
+menupopup menu[open="true"],
+menupopup menuitem[focused="true"],
+menupopup menu[focused="true"],
+menupopup menuitem[_focused="true"],
+menupopup menu[_focused="true"] {
+  background-color: {{colors.primary.default.hex}} !important;
+  color: {{colors.on_primary.default.hex}} !important;
+  fill: {{colors.on_primary.default.hex}} !important;
+  stroke: {{colors.on_primary.default.hex}} !important;
+}
+
+menupopup menuitem[aria-expanded="true"] > :not(menupopup),
+menupopup menu[aria-expanded="true"] > :not(menupopup),
+menupopup menuitem[open="true"] > :not(menupopup),
+menupopup menu[open="true"] > :not(menupopup),
+menupopup menuitem[_focused="true"] > :not(menupopup),
+menupopup menu[_focused="true"] > :not(menupopup),
+menupopup menuitem[focused="true"] > :not(menupopup),
+menupopup menu[focused="true"] > :not(menupopup),
+menupopup menuitem:hover > .menu-text,
+menupopup menuitem:hover > .menu-iconic-text {
+  color: {{colors.on_primary.default.hex}} !important;
+  fill: {{colors.on_primary.default.hex}} !important;
+  stroke: {{colors.on_primary.default.hex}} !important;
+}
+
+menupopup menu[aria-expanded="true"]::after,
+menupopup menu[open="true"]::after,
+menupopup menu[_moz-menuactive]::after,
+menupopup menu[_focused="true"]::after,
+menupopup menu[focused="true"]::after,
+menupopup menuitem[aria-expanded="true"] .menu-iconic-text::after {
+  fill: {{colors.on_primary.default.hex}} !important;
+}
