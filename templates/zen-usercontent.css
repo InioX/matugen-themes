@@ -8,6 +8,7 @@
   --background-color-box: {{colors.surface_container.default.hex}} !important;
   --text-color-secondary: {{colors.on_surface_variant.default.hex}} !important;
   --border-color: {{colors.surface_container_high.default.hex}} !important;
+  --background-color-information: color-mix(in srgb, {{colors.primary.default.hex}} 25%, {{colors.surface_container.default.hex}}) !important;
 
   /* Accent / Links */
   --in-content-link-color: {{colors.primary.default.hex}} !important;
