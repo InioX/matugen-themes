@@ -5,9 +5,9 @@
   /* NEW design tokens (Firefox 130+) */
   --text-color: {{colors.on_surface.default.hex}} !important;
   --background-color-canvas: {{colors.surface.default.hex}} !important;
-  --background-color-box: {{colors.surface_dim.default.hex}} !important;
+  --background-color-box: {{colors.surface_container.default.hex}} !important;
   --text-color-secondary: {{colors.on_surface_variant.default.hex}} !important;
-  --border-color: {{colors.surface.default.hex}} !important;
+  --border-color: {{colors.surface_container_high.default.hex}} !important;
 
   /* Accent / Links */
   --in-content-link-color: {{colors.primary.default.hex}} !important;
@@ -21,13 +21,13 @@
   --in-content-button-background-hover: {{colors.surface_container_high.default.hex}} !important;
   --in-content-button-background-active: {{colors.surface_container_highest.default.hex}} !important;
   --in-content-button-text-color: {{colors.on_surface.default.hex}} !important;
-  --in-content-button-border-color: {{colors.surface.default.hex}} !important;
+  --in-content-button-border-color: {{colors.surface_container_high.default.hex}} !important;
 
   /* Backgrounds & surfaces */
   --in-content-bg: {{colors.surface.default.hex}} !important;
   --in-content-bg-hover: {{colors.surface_container.default.hex}} !important;
   --in-content-bg-active: {{colors.surface_container_high.default.hex}} !important;
-  --in-content-border: {{colors.surface.default.hex}} !important;
+  --in-content-border: {{colors.surface_container_high.default.hex}} !important;
   --in-content-deemphasized-text: {{colors.on_surface_variant.default.hex}} !important;
   --in-content-text: {{colors.on_surface.default.hex}} !important;
   --in-content-text-disabled: {{colors.on_surface_variant.default.hex}} !important;
@@ -36,14 +36,14 @@
   --in-content-heading-color: {{colors.on_surface.default.hex}} !important;
 
   /* Input fields */
-  --in-content-input-bg: {{colors.surface_dim.default.hex}} !important;
-  --in-content-input-border-color: {{colors.surface.default.hex}} !important;
+  --in-content-input-bg: {{colors.surface_container.default.hex}} !important;
+  --in-content-input-border-color: {{colors.surface_container_high.default.hex}} !important;
   --in-content-input-border-color-focus: {{colors.primary.default.hex}} !important;
 
   /* Checkboxes */
   --checkbox-checked-bgcolor: {{colors.primary.default.hex}} !important;
   --checkbox-checked-border-color: {{colors.primary.default.hex}} !important;
-  --checkbox-unchecked-border-color: {{colors.surface.default.hex}} !important;
+  --checkbox-unchecked-border-color: {{colors.surface_container_high.default.hex}} !important;
 
   /* Radios */
   --radio-checked-bgcolor: {{colors.primary.default.hex}} !important;
@@ -52,7 +52,7 @@
   /* Menus / Arrow panels */
   --arrowpanel-background: {{colors.surface_container.default.hex}} !important;
   --arrowpanel-color: {{colors.on_surface.default.hex}} !important;
-  --arrowpanel-border-color: {{colors.surface.default.hex}} !important;
+  --arrowpanel-border-color: {{colors.surface_container_high.default.hex}} !important;
 }
 
 /* Selection highlight */
@@ -71,12 +71,16 @@
                url-prefix("about:rights"),
                url-prefix("about:support"),
                url-prefix("about:translation"),
+               url-prefix("about:protections"),
+               url-prefix("about:permissions"),
+               url-prefix("about:sessionrestore"),
                url-prefix("chrome://mozapps/content/extensions/") {
 
   body,
   html {
     background-color: var(--background-color-canvas) !important;
     color: var(--text-color) !important;
+    scrollbar-color: {{colors.surface_container_highest.default.hex}} {{colors.surface_dim.default.hex}} !important;
   }
 
   /* === Links === */
@@ -197,13 +201,6 @@
   }
 
   /* === Scrollbar === */
-  scrollbar {
-    background-color: var(--background-color-canvas) !important;
-  }
-  scrollbar thumb {
-    background-color: var(--border-color) !important;
-  }
-
   /* === About:preferences sidebar === */
   #categories {
     background-color: var(--background-color-canvas) !important;
