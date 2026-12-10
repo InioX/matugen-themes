@@ -522,6 +522,16 @@ menupopup menuitem[aria-expanded="true"] .menu-iconic-text::after {
     --zen-settings-win-tile-selected-background: color-mix(in srgb, {{colors.primary.default.hex}} 20%, transparent) !important;
     --zen-settings-drop-before-shadow: inset 0 2px 0 {{colors.primary.default.hex}} !important;
     --zen-settings-drop-after-shadow: inset 0 -2px 0 {{colors.primary.default.hex}} !important;
+    --color-accent-primary: {{colors.primary.default.hex}} !important;
+    --color-accent-primary-hover: {{colors.primary.default.hex}} !important;
+    --color-accent-primary-active: {{colors.primary.default.hex}} !important;
+    --toggle-background-color: {{colors.surface_container_high.default.hex}} !important;
+    --toggle-background-color-pressed: {{colors.primary.default.hex}} !important;
+    --toggle-background-color-pressed-hover: color-mix(in srgb, {{colors.primary.default.hex}} 70%, transparent) !important;
+    --toggle-background-color-pressed-active: {{colors.primary.default.hex}} !important;
+    --toggle-dot-background-color-on-pressed: {{colors.on_primary.default.hex}} !important;
+    --toggle-border-color: {{colors.surface_container_highest.default.hex}} !important;
+    --toggle-dot-background-color: {{colors.on_surface_variant.default.hex}} !important;
   }
 
   .zen-settings-button-primary {
