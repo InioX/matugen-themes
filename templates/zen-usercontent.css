@@ -220,3 +220,66 @@
     color: var(--text-color) !important;
   }
 }
+
+/* Tier 4: New Tab/Home, Firefox View, Reader (see below) */
+
+@-moz-document url-prefix("about:newtab"),
+               url-prefix("about:home") {
+  :root {
+    --newtab-background-color: {{colors.background.default.hex}} !important;
+    --newtab-background-color-secondary: {{colors.surface_container.default.hex}} !important;
+    --newtab-background-card: {{colors.surface_container.default.hex}} !important;
+    --newtab-text-primary-color: {{colors.on_surface.default.hex}} !important;
+    --newtab-text-secondary-color: {{colors.on_surface_variant.default.hex}} !important;
+    --newtab-text-secondary-text: {{colors.on_surface_variant.default.hex}} !important;
+    --newtab-primary-action-background: {{colors.primary.default.hex}} !important;
+    --newtab-primary-action-background-dimmed: {{colors.surface_container_high.default.hex}} !important;
+    --newtab-primary-element-text-color: {{colors.on_primary.default.hex}} !important;
+    --newtab-element-hover-color: {{colors.surface_container_high.default.hex}} !important;
+    --newtab-element-active-color: {{colors.surface_container_highest.default.hex}} !important;
+    --newtab-button-background: {{colors.surface_container.default.hex}} !important;
+    --newtab-button-hover-background: {{colors.surface_container_high.default.hex}} !important;
+    --newtab-button-active-background: {{colors.surface_container_highest.default.hex}} !important;
+    --newtab-button-text: {{colors.on_surface.default.hex}} !important;
+    --newtab-button-static-background: {{colors.surface_container.default.hex}} !important;
+    --newtab-button-static-hover-background: {{colors.surface_container_high.default.hex}} !important;
+    --newtab-button-static-active-background: {{colors.surface_container_highest.default.hex}} !important;
+    --newtab-weather-background-color: rgba({{colors.surface_container.default.red}}, {{colors.surface_container.default.green}}, {{colors.surface_container.default.blue}}, 0.85) !important;
+    --newtab-wordmark-color: {{colors.on_surface.default.hex}} !important;
+    --newtab-status-error: {{colors.error.default.hex}} !important;
+  }
+}
+
+@-moz-document url-prefix("about:firefoxview") {
+  :root {
+    --newtab-background-color: {{colors.background.default.hex}} !important;
+    --newtab-background-color-secondary: {{colors.surface_container.default.hex}} !important;
+    --newtab-text-primary-color: {{colors.on_surface.default.hex}} !important;
+    --newtab-primary-action-background: {{colors.primary.default.hex}} !important;
+    --fxview-background-color: {{colors.background.default.hex}} !important;
+    --fxview-background-color-secondary: {{colors.surface_container.default.hex}} !important;
+    --fxview-element-background-hover: {{colors.surface_container_high.default.hex}} !important;
+    --fxview-element-background-active: {{colors.surface_container_highest.default.hex}} !important;
+    --fxview-text-primary-color: {{colors.on_surface.default.hex}} !important;
+    --fxview-text-color-hover: {{colors.on_surface.default.hex}} !important;
+    --fxview-primary-action-background: {{colors.primary.default.hex}} !important;
+  }
+}
+
+@-moz-document url-prefix("about:reader") {
+  :root {
+    --dark-theme-background: {{colors.background.default.hex}} !important;
+    --dark-theme-foreground: {{colors.on_background.default.hex}} !important;
+    --primary-color: {{colors.primary.default.hex}} !important;
+    --icon-fill: {{colors.on_surface_variant.default.hex}} !important;
+  }
+
+  body.dark {
+    --primary-color: {{colors.primary.default.hex}} !important;
+    --toolbar-button-background-hover: {{colors.surface_container_high.default.hex}} !important;
+    --toolbar-button-background-active: {{colors.surface_container_highest.default.hex}} !important;
+    --popup-background: {{colors.surface_container_high.default.hex}} !important;
+    --popup-button-background: {{colors.surface_container_high.default.hex}} !important;
+    --selected-background: rgba({{colors.primary.default.red}}, {{colors.primary.default.green}}, {{colors.primary.default.blue}}, 0.3) !important;
+  }
+}
