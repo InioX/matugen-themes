@@ -549,6 +549,14 @@ menupopup menuitem[aria-expanded="true"] .menu-iconic-text::after {
     --toggle-dot-background-color: {{colors.on_surface_variant.default.hex}} !important;
   }
 
+  moz-toggle[pressed]::part(button) {
+    background-color: {{colors.primary.default.hex}} !important;
+  }
+
+  moz-toggle[pressed]::part(button)::before {
+    background-color: {{colors.on_primary.default.hex}} !important;
+  }
+
   .zen-settings-category[aria-selected="true"] {
     background-color: {{colors.primary.default.hex}} !important;
     color: {{colors.on_primary.default.hex}} !important;
