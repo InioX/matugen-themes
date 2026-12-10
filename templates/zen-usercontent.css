@@ -103,15 +103,14 @@
 
   /* === Buttons === */
   button {
-    background-color: var(--in-content-button-background) !important;
     color: var(--text-color) !important;
     border-color: var(--in-content-button-border-color) !important;
   }
   button:hover {
-    background-color: var(--in-content-button-background-hover) !important;
+    color: var(--in-content-button-text-color) !important;
   }
   button:active {
-    background-color: var(--in-content-button-background-active) !important;
+    color: var(--in-content-button-text-color) !important;
   }
   button[primary],
   button.primary,
