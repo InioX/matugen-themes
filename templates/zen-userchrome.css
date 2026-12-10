@@ -539,6 +539,16 @@ menupopup menuitem[aria-expanded="true"] .menu-iconic-text::after {
     color: {{colors.on_primary.default.hex}} !important;
   }
 
+  moz-toggle {
+    --toggle-background-color: {{colors.surface_container_high.default.hex}} !important;
+    --toggle-background-color-pressed: {{colors.primary.default.hex}} !important;
+    --toggle-background-color-pressed-hover: color-mix(in srgb, {{colors.primary.default.hex}} 70%, transparent) !important;
+    --toggle-background-color-pressed-active: {{colors.primary.default.hex}} !important;
+    --toggle-dot-background-color-on-pressed: {{colors.on_primary.default.hex}} !important;
+    --toggle-border-color: {{colors.surface_container_highest.default.hex}} !important;
+    --toggle-dot-background-color: {{colors.on_surface_variant.default.hex}} !important;
+  }
+
   .zen-settings-category[aria-selected="true"] {
     background-color: {{colors.primary.default.hex}} !important;
     color: {{colors.on_primary.default.hex}} !important;
