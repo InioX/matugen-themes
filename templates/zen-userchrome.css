@@ -620,6 +620,11 @@ menupopup menuitem[aria-expanded="true"] .menu-iconic-text::after {
   --zenux-input-bg: {{colors.background.default.hex}} !important;
 }
 
+.zenux-btn-primary {
+  background-color: {{colors.primary.default.hex}} !important;
+  color: {{colors.on_primary.default.hex}} !important;
+}
+
 menupopup::part(content),
 panel::part(content) {
   color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
