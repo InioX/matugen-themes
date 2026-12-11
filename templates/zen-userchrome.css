@@ -644,24 +644,20 @@ button.zenux-btn-primary {
   display: none !important;
 }
 
-.zenux-settings-section-head {
-  position: relative !important;
-}
-
 .zenux-settings-section-head::after {
   content: "" !important;
-  position: absolute !important;
-  inset-inline-end: 6px !important;
-  top: 50% !important;
   width: 8px !important;
   height: 8px !important;
+  flex-shrink: 0 !important;
+  align-self: center !important;
+  margin-inline-start: 8px !important;
   border-inline-end: 2px solid {{colors.primary.default.hex}} !important;
   border-bottom: 2px solid {{colors.primary.default.hex}} !important;
-  transform: translateY(-70%) rotate(45deg) !important;
+  transform: translateY(-25%) rotate(45deg) !important;
 }
 
 .zenux-settings-accordion[data-expanded="false"] .zenux-settings-section-head::after {
-  transform: translateY(-30%) rotate(-45deg) !important;
+  transform: translateY(-25%) rotate(-45deg) !important;
 }
 
 menupopup::part(content),
