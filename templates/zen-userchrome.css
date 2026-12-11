@@ -1,13 +1,20 @@
-/* Matugen Zen Browser Theme */
+/* Matugen Zen Browser Theme (expanded)
+ * Variable-first mapping from Zen's zen-theme.css: tier 1 fields/
+ * urlbar/tabs/sidebar, tier 2 buttons/panels, tier 3 compact/
+ * glance/split-view/welcome, PiP player, and menupopup states.
+ * Text uses a softened on_background mix (65/10/25) with a
+ * matching dimmed on_surface_variant for secondary text. */
+
 :root {
-  --zen-primary-color: {{colors.primary_container.default.hex}} !important;
+  --zen-primary-color: {{colors.primary.default.hex}} !important;
   --toolbarbutton-icon-fill: {{colors.primary.default.hex}} !important;
-  --toolbar-field-color: {{colors.on_background.default.hex}} !important;
+  --toolbar-field-color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
   --tab-selected-textcolor: {{colors.primary.default.hex}} !important;
-  --toolbar-color: {{colors.on_background.default.hex}} !important;
-  --arrowpanel-color: {{colors.on_background.default.hex}} !important;
+  --toolbar-color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+  --arrowpanel-color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
   --arrowpanel-background: {{colors.surface_container.default.hex}} !important;
-  --sidebar-text-color: {{colors.on_background.default.hex}} !important;
+  --panel-color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+  --sidebar-text-color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
   --zen-main-browser-background: {{colors.background.default.hex}} !important;
   --zen-main-browser-background-toolbar: {{colors.background.default.hex}} !important;
 }
@@ -22,29 +29,13 @@
   --zen-background-opacity: 1 !important;
 }
 
-.sidebar-placesTree {
-  background-color: {{colors.surface_container.default.hex}} !important;
-}
-
 #zen-workspaces-button {
-  background-color: {{colors.surface_container.default.hex}} !important;
-}
-
-#TabsToolbar {
-  background-color: {{colors.background.default.hex}} !important;
-}
-
-.urlbar-background {
   background-color: {{colors.surface_container.default.hex}} !important;
 }
 
 .urlbar-input::selection {
   color: {{colors.on_primary.default.hex}} !important;
   background-color: {{colors.primary.default.hex}} !important;
-}
-
-.urlbarView-url {
-  color: {{colors.on_surface_variant.default.hex}} !important;
 }
 
 toolbar .toolbarbutton-1 {
@@ -58,10 +49,6 @@ toolbar .toolbarbutton-1 {
       fill: {{colors.primary.default.hex}}
     }
   }
-}
-
-#zen-appcontent-navbar-container {
-  background-color: {{colors.background.default.hex}} !important;
 }
 
 #PanelUI-menu-button .toolbarbutton-icon,
@@ -78,10 +65,706 @@ toolbar .toolbarbutton-1 {
   color: {{colors.primary.default.hex}} !important;
 }
 
-#ContentSelectDropdown menupopup menuitem {
-  color: {{colors.on_surface.default.hex}} !important;
-}
-
 toolbar .toolbarbutton-1 > .toolbarbutton-icon {
   fill: {{colors.primary.default.hex}} !important;
+}
+
+#contentAreaContextMenu menuitem[_focused="true"],
+#contentAreaContextMenu menu[_focused="true"],
+#contentAreaContextMenu menuitem:hover,
+#contentAreaContextMenu menu:hover {
+  background-color: {{colors.primary.default.hex}} !important;
+  color: {{colors.on_primary.default.hex}} !important;
+}
+
+menupopup,
+panel {
+  --panel-text-color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+  --panel-background-color: {{colors.surface_container.default.hex}} !important;
+}
+
+.zen-toast,
+.zen-toast label,
+.zen-toast button,
+#zen-little-window-intro,
+#zen-little-window-intro-close {
+    color: {{colors.on_primary.default.hex}} !important;
+}
+
+#statuspanel {
+  padding: 6px !important;
+}
+
+#statuspanel > #statuspanel-label {
+  background-color: {{colors.surface_container.default.hex}} !important;
+  color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+  border: 1px solid rgba({{colors.primary.default.red}}, {{colors.primary.default.green}}, {{colors.primary.default.blue}}, 0.4) !important;
+  border-radius: 12px !important;
+  corner-shape: superellipse(1.7) !important;
+  padding: 4px 8px 5px !important;
+  font-weight: 600 !important;
+}
+
+:root {
+
+  --toolbar-field-background-color: {{colors.surface_container.default.hex}} !important;
+  --toolbar-field-focus-background-color: {{colors.surface_container_high.default.hex}} !important;
+  --toolbar-field-border-color-focus: {{colors.primary.default.hex}} !important;
+  --toolbar-field-text-color-focus: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+  --urlbar-box-hover-bgcolor: {{colors.surface_container_high.default.hex}} !important;
+  --urlbar-box-active-bgcolor: {{colors.surface_container_highest.default.hex}} !important;
+  --zen-urlbar-background: {{colors.surface_container.default.hex}} !important;
+  --zen-urlbar-view-url-color: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 80%, {{colors.background.default.hex}} 20%) !important;
+  --zen-urlbar-selected-favicon-background: transparent !important;
+  --zen-urlbar-floating-outline-color: rgba({{colors.primary.default.red}}, {{colors.primary.default.green}}, {{colors.primary.default.blue}}, 0.35) !important;
+  --zen-toolbar-element-bg: {{colors.surface_container.default.hex}} !important;
+  --zen-toolbar-element-bg-hover: {{colors.surface_container_high.default.hex}} !important;
+  --zen-accent-button-background: {{colors.primary.default.hex}} !important;
+
+  --toolbarbutton-background-color-hover: {{colors.surface_container_high.default.hex}} !important;
+  --toolbarbutton-background-color-active: {{colors.surface_container_highest.default.hex}} !important;
+  --urlbarview-background-color-hover: {{colors.surface_container_high.default.hex}} !important;
+
+  --tab-background-color-hover: {{colors.surface_container_high.default.hex}} !important;
+  --tab-background-color-selected: {{colors.surface_container.default.hex}} !important;
+  --tab-text-color: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 80%, {{colors.background.default.hex}} 20%) !important;
+  --tab-text-color-hover: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+  --tab-text-color-selected: {{colors.primary.default.hex}} !important;
+
+  --sidebar-background-color: {{colors.surface_container.default.hex}} !important;
+  --sidebar-border-color: {{colors.surface_container_high.default.hex}} !important;
+}
+
+.urlbarView-row {
+  color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+}
+
+.urlbarView-row:hover {
+  background-color: {{colors.surface_container_high.default.hex}} !important;
+}
+
+#urlbar-results .urlbarView-row[selected],
+#urlbar-results .urlbarView-row-inner[selected] {
+  --zen-selected-bg: {{colors.primary.default.hex}} !important;
+  --urlbarview-background-color-selected: {{colors.primary.default.hex}} !important;
+  --urlbarview-text-color-selected: {{colors.on_primary.default.hex}} !important;
+  background-color: {{colors.primary.default.hex}} !important;
+  color: {{colors.on_primary.default.hex}} !important;
+}
+
+#urlbar-results .urlbarView-row[selected] *,
+#urlbar-results .urlbarView-row[selected] .urlbarView-title-separator::before {
+  color: {{colors.on_primary.default.hex}} !important;
+}
+
+#urlbar-results .urlbarView-row[selected] .urlbarView-favicon {
+  background-color: transparent !important;
+  fill: {{colors.on_primary.default.hex}} !important;
+}
+
+.urlbarView-row:hover .urlbarView-url,
+.urlbarView-row:hover .urlbarView-action {
+  color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+}
+
+#urlbar-results .urlbarView-row[selected] .urlbarView-button-result-menu {
+  background-color: transparent !important;
+  color: {{colors.on_primary.default.hex}} !important;
+  fill: {{colors.on_primary.default.hex}} !important;
+}
+
+#urlbar-label-box,
+#urlbar-search-mode-indicator {
+  --urlbar-box-text-color: {{colors.on_primary.default.hex}} !important;
+  --urlbar-box-text-color-focus: {{colors.on_primary.default.hex}} !important;
+  --urlbar-box-text-color-hover: {{colors.on_primary.default.hex}} !important;
+  --urlbar-box-text-color-active: {{colors.on_primary.default.hex}} !important;
+  background-color: {{colors.primary.default.hex}} !important;
+  color: {{colors.on_primary.default.hex}} !important;
+}
+
+#urlbar-label-box label,
+#urlbar-search-mode-indicator-title {
+  color: {{colors.on_primary.default.hex}} !important;
+}
+
+#urlbar:not([actiontype="switchtab"], [actiontype="extension"]) #urlbar-label-box {
+  display: none !important;
+}
+
+#urlbar:not([searchmode]) #urlbar-search-mode-indicator {
+  display: none !important;
+}
+
+.sidebar-placesTree treechildren::-moz-tree-row(hover) {
+  background-color: {{colors.surface_container_high.default.hex}} !important;
+}
+
+.sidebar-placesTree treechildren::-moz-tree-row(selected),
+.sidebar-placesTree treechildren::-moz-tree-row(selected, focus) {
+  background-color: {{colors.primary.default.hex}} !important;
+}
+
+.sidebar-placesTree treechildren::-moz-tree-cell-text(selected),
+.sidebar-placesTree treechildren::-moz-tree-cell-text(selected, focus) {
+  color: {{colors.on_primary.default.hex}} !important;
+}
+
+#findbar {
+  background-color: {{colors.surface_container.default.hex}} !important;
+  color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+  border-top-color: {{colors.surface_container_high.default.hex}} !important;
+}
+
+.findbar-textbox {
+  background-color: {{colors.surface_container_high.default.hex}} !important;
+  color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+  border-color: {{colors.surface_container_highest.default.hex}} !important;
+}
+
+.findbar-textbox:focus {
+  border-color: {{colors.primary.default.hex}} !important;
+}
+
+.findbar-textbox[status="notfound"] {
+  background-color: rgba({{colors.error.default.red}}, {{colors.error.default.green}}, {{colors.error.default.blue}}, 0.3) !important;
+}
+
+.findbar-label {
+  color: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 80%, {{colors.background.default.hex}} 20%) !important;
+}
+
+:root {
+  --button-background-color: {{colors.surface_container.default.hex}} !important;
+  --button-background-color-hover: {{colors.surface_container_high.default.hex}} !important;
+  --button-background-color-active: {{colors.surface_container_highest.default.hex}} !important;
+  --button-text-color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+  --button-text-color-hover: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+  --button-text-color-active: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+  --button-border-color: {{colors.surface_container_high.default.hex}} !important;
+  --button-border-color-hover: {{colors.surface_container_highest.default.hex}} !important;
+  --button-border-color-active: {{colors.surface_container_highest.default.hex}} !important;
+
+  --button-background-color-ghost: transparent !important;
+  --button-background-color-ghost-hover: {{colors.surface_container_high.default.hex}} !important;
+  --button-background-color-ghost-active: {{colors.surface_container_highest.default.hex}} !important;
+  --button-text-color-ghost-hover: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+  --button-text-color-ghost-active: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+
+  --button-background-color-primary: {{colors.primary.default.hex}} !important;
+  --button-primary-hover-bgcolor: {{colors.primary.default.hex}} !important;
+  --button-primary-active-bgcolor: {{colors.primary.default.hex}} !important;
+  --button-text-color-primary: {{colors.on_primary.default.hex}} !important;
+
+  --panel-footer-background-color: {{colors.background.default.hex}} !important;
+  --panel-footer-text-color: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 80%, {{colors.background.default.hex}} 20%) !important;
+  --arrowpanel-border-color: {{colors.surface_container_high.default.hex}} !important;
+  --download-progress-fill-color: {{colors.primary.default.hex}} !important;
+  --input-background-color: {{colors.surface_container_high.default.hex}} !important;
+
+  --button-background-color-menu: transparent !important;
+  --button-background-color-menu-hover: color-mix(in srgb, {{colors.primary.default.hex}} 20%, {{colors.surface_container.default.hex}}) !important;
+  --button-background-color-menu-active: color-mix(in srgb, {{colors.primary.default.hex}} 30%, {{colors.surface_container.default.hex}}) !important;
+  --button-text-color-menu: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+  --button-text-color-menu-hover: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+  --button-text-color-menu-active: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+  --button-text-color-menu-disabled: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 80%, {{colors.background.default.hex}} 20%) !important;
+
+  scrollbar-color: {{colors.surface_container_highest.default.hex}} {{colors.surface_container.default.hex}} !important;
+}
+
+#confirmation-hint {
+  --arrowpanel-background: {{colors.primary.default.hex}} !important;
+  --arrowpanel-color: {{colors.on_primary.default.hex}} !important;
+}
+
+tooltip {
+  background-color: {{colors.surface_container_high.default.hex}} !important;
+  color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+  border: 1px solid {{colors.surface_container_highest.default.hex}} !important;
+  border-radius: 8px !important;
+}
+
+:root {
+
+  --zen-compact-mode-toolbar-background: {{colors.background.default.hex}} !important;
+  --zen-compact-mode-toolbar-acrylic-background: rgba({{colors.background.default.red}}, {{colors.background.default.green}}, {{colors.background.default.blue}}, 0.8) !important;
+  --zen-compact-mode-toolbar-outline-color: {{colors.surface_container_highest.default.hex}} !important;
+
+  --zen-glance-button-background-base: {{colors.surface_container_high.default.hex}} !important;
+  --zen-glance-button-hover-background: {{colors.surface_container_highest.default.hex}} !important;
+  --zen-glance-browser-background: {{colors.background.default.hex}} !important;
+
+  --zen-split-view-fake-browser-background: {{colors.surface_container.default.hex}} !important;
+  --zen-split-view-tab-separator-background: {{colors.surface_container_high.default.hex}} !important;
+
+  --zen-media-progress-bar-background: {{colors.surface_container_highest.default.hex}} !important;
+
+  --zen-welcome-pages-text-color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+  --zen-welcome-start-button-background: {{colors.primary.default.hex}} !important;
+  --zen-welcome-mock-browser-background: {{colors.surface_container.default.hex}} !important;
+}
+
+#zen-welcome {
+  --zen-welcome-sidebar-bg: {{colors.surface_container.default.hex}} !important;
+  --zen-welcome-content-bg: {{colors.background.default.hex}} !important;
+  --zen-welcome-surface-bg: {{colors.surface_container.default.hex}} !important;
+  --zen-welcome-tile-bg: {{colors.surface_container_high.default.hex}} !important;
+  --zen-welcome-border: {{colors.surface_container_highest.default.hex}} !important;
+  --zen-welcome-text-secondary: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 80%, {{colors.background.default.hex}} 20%) !important;
+  --zen-welcome-accent: {{colors.primary.default.hex}} !important;
+}
+
+#zen-welcome-start-button {
+  color: {{colors.on_primary.default.hex}} !important;
+}
+
+.folders-tabs-list-item-label,
+.tab-list-item-secondary-label {
+  color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+}
+
+@-moz-document url("chrome://global/content/pictureinpicture/player.xhtml") {
+  :root {
+    --player-bg-color: {{colors.surface.default.hex}} !important;
+    --player-control-icon-fill: {{colors.on_surface.default.hex}} !important;
+    --close-btn-fill-color: {{colors.on_surface.default.hex}} !important;
+    --scrubber-thumb-background-color: {{colors.primary.default.hex}} !important;
+
+    --color-accent-primary: {{colors.primary.default.hex}} !important;
+    --button-background-color-primary: {{colors.primary.default.hex}} !important;
+    --button-background-color-primary-hover: {{colors.primary.default.hex}} !important;
+    --button-background-color-primary-active: {{colors.primary.default.hex}} !important;
+    --button-text-color-primary: {{colors.on_primary.default.hex}} !important;
+    --button-text-color-primary-hover: {{colors.on_primary.default.hex}} !important;
+    --button-text-color-primary-active: {{colors.on_primary.default.hex}} !important;
+    --button-background-color-muted: {{colors.surface_container_high.default.hex}} !important;
+    --button-background-color-muted-hover: {{colors.surface_container_highest.default.hex}} !important;
+    --button-background-color-muted-active: {{colors.surface_container_highest.default.hex}} !important;
+    --button-text-color-muted: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+    --button-text-color-muted-hover: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+    --button-text-color-muted-active: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+  }
+
+  .control-button:hover:enabled {
+    background-color: {{colors.surface_container_high.default.hex}} !important;
+  }
+
+  #close,
+  #unpip,
+  #minimize {
+    background-color: {{colors.surface_container_high.default.hex}} !important;
+  }
+
+  #close:is(:hover, :focus-visible),
+  #unpip:is(:hover, :focus-visible),
+  #minimize:is(:hover, :focus-visible) {
+    background-color: {{colors.surface_container_highest.default.hex}} !important;
+  }
+
+  #scrubber {
+    --scrubber-thumb-background-color: {{colors.primary.default.hex}} !important;
+  }
+
+  #scrubber::-moz-range-thumb {
+    background-color: {{colors.primary.default.hex}} !important;
+    border-color: {{colors.on_primary.default.hex}} !important;
+  }
+
+  #scrubber::-moz-range-track {
+    background-color: {{colors.surface_container_highest.default.hex}} !important;
+  }
+
+  .control-button:hover {
+    fill: {{colors.primary.default.hex}} !important;
+  }
+
+  #audio-scrubber::-moz-range-progress {
+    background-color: {{colors.primary.default.hex}} !important;
+  }
+
+  #audio-scrubber::-moz-range-track {
+    background-color: {{colors.surface_container_highest.default.hex}} !important;
+  }
+
+  #scrubber::-moz-range-progress {
+    background-color: {{colors.primary.default.hex}} !important;
+  }
+
+  .control-item:hover::after,
+  .control-item:focus-visible::after {
+    background: {{colors.surface_container_high.default.hex}} !important;
+    color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+  }
+}
+
+.permission-popup-permission-icon::before,
+.permission-popup-boost-icon::before {
+  background-color: {{colors.surface_container_high.default.hex}} !important;
+}
+
+.permission-popup-permission-icon,
+.permission-popup-boost-icon {
+  fill: {{colors.primary.default.hex}} !important;
+}
+
+.zen-permission-popup-boost-editor-button {
+  fill: {{colors.primary.default.hex}} !important;
+}
+
+#zen-site-data-header toolbarbutton {
+  color: {{colors.primary.default.hex}} !important;
+}
+
+#zen-site-data-header toolbarbutton.active {
+  color: {{colors.on_primary.default.hex}} !important;
+}
+
+#zen-site-data-header toolbarbutton.active::before {
+  background-color: {{colors.primary.default.hex}} !important;
+}
+
+#zen-site-data-security-info,
+#zen-site-data-security-info .toolbarbutton-icon,
+#zen-site-data-security-info .toolbarbutton-badge-stack {
+  fill: {{colors.primary.default.hex}} !important;
+}
+
+#zen-site-data-actions,
+#zen-site-data-actions .toolbarbutton-icon,
+#zen-site-data-new-addon-button,
+#zen-site-data-new-addon-button .toolbarbutton-icon {
+  fill: {{colors.primary.default.hex}} !important;
+}
+
+menupopup::part(content),
+panel::part(content) {
+  color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+}
+
+menupopup > menuitem.menuitem-iconic:not([_moz-menuactive]):not([aria-expanded="true"]):not([open="true"]):not([_focused="true"]):not([focused="true"]),
+menupopup > menuitem:not(.menuitem-iconic):not([_moz-menuactive]):not([aria-expanded="true"]):not([open="true"]):not([_focused="true"]):not([focused="true"]) {
+  color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+  fill: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+}
+
+menupopup menuitem[_moz-menuactive]:not([disabled]),
+menupopup menu[_moz-menuactive]:not([disabled]) {
+  background-color: {{colors.primary.default.hex}} !important;
+  color: {{colors.on_primary.default.hex}} !important;
+  fill: {{colors.on_primary.default.hex}} !important;
+  stroke: {{colors.on_primary.default.hex}} !important;
+}
+
+menupopup menuitem[_moz-menuactive] > .menu-text,
+menupopup menuitem[_moz-menuactive] > .menu-iconic-text {
+  color: {{colors.on_primary.default.hex}} !important;
+}
+
+menupopup menuitem[aria-expanded="true"],
+menupopup menu[aria-expanded="true"],
+menupopup menuitem[open="true"],
+menupopup menu[open="true"],
+menupopup menuitem[focused="true"],
+menupopup menu[focused="true"],
+menupopup menuitem[_focused="true"],
+menupopup menu[_focused="true"] {
+  background-color: {{colors.primary.default.hex}} !important;
+  color: {{colors.on_primary.default.hex}} !important;
+  fill: {{colors.on_primary.default.hex}} !important;
+  stroke: {{colors.on_primary.default.hex}} !important;
+}
+
+menupopup menuitem[aria-expanded="true"] > :not(menupopup),
+menupopup menu[aria-expanded="true"] > :not(menupopup),
+menupopup menuitem[open="true"] > :not(menupopup),
+menupopup menu[open="true"] > :not(menupopup),
+menupopup menuitem[_focused="true"] > :not(menupopup),
+menupopup menu[_focused="true"] > :not(menupopup),
+menupopup menuitem[focused="true"] > :not(menupopup),
+menupopup menu[focused="true"] > :not(menupopup),
+menupopup menuitem:hover > .menu-text,
+menupopup menuitem:hover > .menu-iconic-text {
+  color: {{colors.on_primary.default.hex}} !important;
+  fill: {{colors.on_primary.default.hex}} !important;
+  stroke: {{colors.on_primary.default.hex}} !important;
+}
+
+menupopup menu[aria-expanded="true"]::after,
+menupopup menu[open="true"]::after,
+menupopup menu[_moz-menuactive]::after,
+menupopup menu[_focused="true"]::after,
+menupopup menu[focused="true"]::after,
+menupopup menuitem[aria-expanded="true"] .menu-iconic-text::after {
+  fill: {{colors.on_primary.default.hex}} !important;
+  fill-opacity: 1 !important;
+}
+
+@-moz-document url("chrome://browser/content/zen-components/windows/zen-settings-window.xhtml") {
+  :root {
+    --zen-settings-background: {{colors.background.default.hex}} !important;
+    --zen-settings-sidebar-background: {{colors.surface_container.default.hex}} !important;
+    --zen-settings-sidebar-translucent-background: rgba({{colors.surface_container.default.red}}, {{colors.surface_container.default.green}}, {{colors.surface_container.default.blue}}, 0.4) !important;
+    --zen-settings-sticky-background: {{colors.surface_container.default.hex}} !important;
+    --zen-settings-card-background: {{colors.surface_container.default.hex}} !important;
+    --zen-settings-hover-background: {{colors.surface_container_high.default.hex}} !important;
+    --zen-settings-button-background: {{colors.surface_container_high.default.hex}} !important;
+    --zen-settings-button-background-hover: {{colors.surface_container_highest.default.hex}} !important;
+    --zen-settings-primary-background-hover: {{colors.primary.default.hex}} !important;
+    --zen-settings-separator-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.14) !important;
+    --zen-settings-sidebar-border-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.16) !important;
+    --zen-settings-text-color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+    --zen-settings-muted-color: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 80%, {{colors.background.default.hex}} 20%) !important;
+    --zen-settings-subtitle-color: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 80%, {{colors.background.default.hex}} 20%) !important;
+    --zen-settings-win-card-background: {{colors.surface_container.default.hex}} !important;
+    --zen-settings-win-card-border: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.12) !important;
+    --zen-settings-win-tile-background: {{colors.surface_container_high.default.hex}} !important;
+    --zen-settings-win-tile-selected-background: color-mix(in srgb, {{colors.primary.default.hex}} 20%, transparent) !important;
+    --background-color-information: color-mix(in srgb, {{colors.primary.default.hex}} 25%, {{colors.surface_container.default.hex}}) !important;
+    --zen-settings-drop-before-shadow: inset 0 2px 0 {{colors.primary.default.hex}} !important;
+    --zen-settings-drop-after-shadow: inset 0 -2px 0 {{colors.primary.default.hex}} !important;
+    --color-accent-primary: {{colors.primary.default.hex}} !important;
+    --color-accent-primary-hover: {{colors.primary.default.hex}} !important;
+    --color-accent-primary-active: {{colors.primary.default.hex}} !important;
+    --toggle-background-color: {{colors.surface_container_high.default.hex}} !important;
+    --toggle-background-color-pressed: {{colors.primary.default.hex}} !important;
+    --toggle-background-color-pressed-hover: color-mix(in srgb, {{colors.primary.default.hex}} 70%, transparent) !important;
+    --toggle-background-color-pressed-active: {{colors.primary.default.hex}} !important;
+    --toggle-dot-background-color-on-pressed: {{colors.on_primary.default.hex}} !important;
+    --toggle-border-color: {{colors.surface_container_highest.default.hex}} !important;
+    --toggle-dot-background-color: {{colors.on_surface_variant.default.hex}} !important;
+  }
+
+  .zen-settings-button-primary {
+    background-color: {{colors.primary.default.hex}} !important;
+    color: {{colors.on_primary.default.hex}} !important;
+  }
+
+  moz-toggle {
+    --toggle-background-color: {{colors.surface_container_high.default.hex}} !important;
+    --toggle-background-color-pressed: {{colors.primary.default.hex}} !important;
+    --toggle-background-color-pressed-hover: color-mix(in srgb, {{colors.primary.default.hex}} 70%, transparent) !important;
+    --toggle-background-color-pressed-active: {{colors.primary.default.hex}} !important;
+    --toggle-dot-background-color-on-pressed: {{colors.on_primary.default.hex}} !important;
+    --toggle-border-color: {{colors.surface_container_highest.default.hex}} !important;
+    --toggle-dot-background-color: {{colors.on_surface_variant.default.hex}} !important;
+  }
+
+  moz-toggle[pressed]::part(button) {
+    background-color: {{colors.primary.default.hex}} !important;
+  }
+
+  moz-toggle[pressed]::part(button)::before {
+    background-color: {{colors.on_primary.default.hex}} !important;
+  }
+
+  .zen-settings-category[aria-selected="true"] {
+    background-color: {{colors.primary.default.hex}} !important;
+    color: {{colors.on_primary.default.hex}} !important;
+  }
+}
+
+.permission-popup-permission-icon::before,
+.permission-popup-boost-icon::before {
+  background-color: {{colors.surface_container_high.default.hex}} !important;
+}
+
+.permission-popup-permission-icon,
+.permission-popup-boost-icon {
+  fill: {{colors.primary.default.hex}} !important;
+}
+
+.zen-permission-popup-boost-editor-button {
+  fill: {{colors.primary.default.hex}} !important;
+}
+
+#zen-site-data-header toolbarbutton {
+  color: {{colors.primary.default.hex}} !important;
+}
+
+#zen-site-data-header toolbarbutton.active {
+  color: {{colors.on_primary.default.hex}} !important;
+}
+
+#zen-site-data-header toolbarbutton.active::before {
+  background-color: {{colors.primary.default.hex}} !important;
+}
+
+#zen-site-data-security-info,
+#zen-site-data-security-info .toolbarbutton-icon,
+#zen-site-data-security-info .toolbarbutton-badge-stack {
+  fill: {{colors.primary.default.hex}} !important;
+}
+
+#zen-site-data-actions,
+#zen-site-data-actions .toolbarbutton-icon,
+#zen-site-data-new-addon-button,
+#zen-site-data-new-addon-button .toolbarbutton-icon {
+  fill: {{colors.primary.default.hex}} !important;
+}
+
+:root {
+  --zenux-bg: {{colors.surface_container.default.hex}} !important;
+  --zenux-surface: {{colors.surface_container.default.hex}} !important;
+  --zenux-surface-hover: {{colors.surface_container_high.default.hex}} !important;
+  --zenux-surface-active: {{colors.surface_container_highest.default.hex}} !important;
+  --zenux-border: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.28) !important;
+  --zenux-border-soft: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.16) !important;
+  --zenux-separator: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.22) !important;
+  --zenux-text: {{colors.on_surface.default.hex}} !important;
+  --zenux-muted: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 80%, {{colors.background.default.hex}} 20%) !important;
+  --zenux-faint: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 80%, {{colors.background.default.hex}} 20%) !important;
+  --zenux-danger: {{colors.error.default.hex}} !important;
+  --zenux-danger-bg: rgba({{colors.error.default.red}}, {{colors.error.default.green}}, {{colors.error.default.blue}}, 0.18) !important;
+  --zenux-muted-bg: {{colors.surface_container_high.default.hex}} !important;
+  --zenux-input-bg: {{colors.background.default.hex}} !important;
+}
+
+button.zenux-btn-primary {
+  background-color: {{colors.primary.default.hex}} !important;
+  color: {{colors.on_primary.default.hex}} !important;
+}
+
+:root {
+  --zen-boosts-font-button-color: var(--zen-color-contrast-70) !important;
+}
+
+.zen-boost-panel-disabled {
+  filter: none !important;
+}
+
+.zenux-settings-tab[data-tab="commands"] .zenux-settings-tab-icon {
+  display: none !important;
+}
+
+.zenux-settings-tab[data-tab="commands"]::before {
+  content: "" !important;
+  width: 15px !important;
+  height: 15px !important;
+  flex-shrink: 0 !important;
+  background-color: currentColor !important;
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%274%27%20width%3D%2718%27%20height%3D%2716%27%20rx%3D%272%27%2F%3E%3Cpath%20d%3D%27M7%209l3%203-3%203%27%2F%3E%3Cpath%20d%3D%27M12%2015h5%27%2F%3E%3C%2Fsvg%3E") !important;
+  mask-size: contain !important;
+  mask-repeat: no-repeat !important;
+}
+
+.zenux-settings-chevron {
+  display: none !important;
+}
+
+.zenux-settings-section-head::after {
+  content: "" !important;
+  width: 8px !important;
+  height: 8px !important;
+  flex-shrink: 0 !important;
+  align-self: center !important;
+  margin-inline-start: 8px !important;
+  border-inline-end: 2px solid {{colors.primary.default.hex}} !important;
+  border-bottom: 2px solid {{colors.primary.default.hex}} !important;
+  transform: translateY(-25%) rotate(45deg) !important;
+}
+
+.zenux-settings-accordion[data-expanded="false"] .zenux-settings-section-head::after {
+  transform: translateY(-25%) rotate(-45deg) !important;
+}
+
+.zenux-settings-reset {
+  color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+}
+
+.zenux-settings-reset img {
+  display: none !important;
+}
+
+.zenux-settings-reset::before {
+  content: "" !important;
+  width: 16px !important;
+  height: 16px !important;
+  flex-shrink: 0 !important;
+  background-color: currentColor !important;
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M21%2012a9%209%200%201%201-2.64-6.36L21%208%27%2F%3E%3Cpath%20d%3D%27M21%203v5h-5%27%2F%3E%3C%2Fsvg%3E") !important;
+  mask-size: contain !important;
+  mask-repeat: no-repeat !important;
+}
+
+menupopup::part(content),
+panel::part(content) {
+  color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+}
+
+#contentAreaContextMenu menuitem:not([_moz-menuactive]):not([aria-expanded="true"]):not([open="true"]):not([_focused="true"]):not([focused="true"]),
+#contentAreaContextMenu menu:not([_moz-menuactive]):not([aria-expanded="true"]):not([open="true"]):not([_focused="true"]):not([focused="true"]),
+menupopup > menuitem.menuitem-iconic:not([_moz-menuactive]):not([aria-expanded="true"]):not([open="true"]):not([_focused="true"]):not([focused="true"]),
+menupopup > menuitem:not(.menuitem-iconic):not([_moz-menuactive]):not([aria-expanded="true"]):not([open="true"]):not([_focused="true"]):not([focused="true"]) {
+  color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+  fill: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+}
+
+menupopup menuitem[_moz-menuactive]:not([disabled]),
+menupopup menu[_moz-menuactive]:not([disabled]) {
+  background-color: {{colors.primary.default.hex}} !important;
+  color: {{colors.on_primary.default.hex}} !important;
+  fill: {{colors.on_primary.default.hex}} !important;
+  stroke: {{colors.on_primary.default.hex}} !important;
+}
+
+#contentAreaContextMenu menuitem[_moz-menuactive],
+#contentAreaContextMenu menuitem[_moz-menuactive] .menu-icon,
+#contentAreaContextMenu menuitem[_moz-menuactive] .menu-iconic-icon {
+  color: {{colors.on_primary.default.hex}} !important;
+  fill: {{colors.on_primary.default.hex}} !important;
+  stroke: {{colors.on_primary.default.hex}} !important;
+}
+
+#contentAreaContextMenu menuitem[_moz-menuactive]::before,
+#contentAreaContextMenu menuitem[_moz-menuactive] > .menu-icon,
+#contentAreaContextMenu menuitem[_moz-menuactive] > .menu-iconic-icon,
+#contentAreaContextMenu menuitem[_moz-menuactive] > .menu-iconic-text {
+  fill: {{colors.on_primary.default.hex}} !important;
+  stroke: {{colors.on_primary.default.hex}} !important;
+}
+
+#contentAreaContextMenu menuitem[_moz-menuactive] > .menu-text,
+#contentAreaContextMenu menuitem[_moz-menuactive] > .menu-iconic-text,
+menupopup menuitem[_moz-menuactive] > .menu-text,
+menupopup menuitem[_moz-menuactive] > .menu-iconic-text {
+  color: {{colors.on_primary.default.hex}} !important;
+}
+
+menupopup menuitem[aria-expanded="true"],
+menupopup menu[aria-expanded="true"],
+menupopup menuitem[open="true"],
+menupopup menu[open="true"],
+menupopup menuitem[focused="true"],
+menupopup menu[focused="true"],
+menupopup menuitem[_focused="true"],
+menupopup menu[_focused="true"] {
+  background-color: {{colors.primary.default.hex}} !important;
+  color: {{colors.on_primary.default.hex}} !important;
+  fill: {{colors.on_primary.default.hex}} !important;
+  stroke: {{colors.on_primary.default.hex}} !important;
+}
+
+menupopup menuitem[aria-expanded="true"] > :not(menupopup),
+menupopup menu[aria-expanded="true"] > :not(menupopup),
+menupopup menuitem[open="true"] > :not(menupopup),
+menupopup menu[open="true"] > :not(menupopup),
+menupopup menuitem[_focused="true"] > :not(menupopup),
+menupopup menu[_focused="true"] > :not(menupopup),
+menupopup menuitem[focused="true"] > :not(menupopup),
+menupopup menu[focused="true"] > :not(menupopup),
+menupopup menuitem:hover > .menu-text,
+menupopup menuitem:hover > .menu-iconic-text {
+  color: {{colors.on_primary.default.hex}} !important;
+  fill: {{colors.on_primary.default.hex}} !important;
+  stroke: {{colors.on_primary.default.hex}} !important;
+}
+
+menupopup menu[aria-expanded="true"]::after,
+menupopup menu[open="true"]::after,
+menupopup menu[_moz-menuactive]::after,
+menupopup menu[_focused="true"]::after,
+menupopup menu[focused="true"]::after,
+menupopup menuitem[aria-expanded="true"] .menu-iconic-text::after {
+  fill: {{colors.on_primary.default.hex}} !important;
 }
