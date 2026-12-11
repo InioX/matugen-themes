@@ -660,6 +660,10 @@ button.zenux-btn-primary {
   transform: translateY(-25%) rotate(-45deg) !important;
 }
 
+.zenux-settings-reset {
+  color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+}
+
 .zenux-settings-reset img {
   display: none !important;
 }
