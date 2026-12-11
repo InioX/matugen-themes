@@ -625,6 +625,14 @@ button.zenux-btn-primary {
   color: {{colors.on_primary.default.hex}} !important;
 }
 
+:root {
+  --zen-boosts-font-button-color: var(--zen-color-contrast-70) !important;
+}
+
+.zen-boost-panel-disabled {
+  filter: none !important;
+}
+
 .zenux-settings-tab[data-tab="commands"] .zenux-settings-tab-icon {
   display: none !important;
 }
