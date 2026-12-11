@@ -660,6 +660,21 @@ button.zenux-btn-primary {
   transform: translateY(-25%) rotate(-45deg) !important;
 }
 
+.zenux-settings-reset img {
+  display: none !important;
+}
+
+.zenux-settings-reset::before {
+  content: "" !important;
+  width: 16px !important;
+  height: 16px !important;
+  flex-shrink: 0 !important;
+  background-color: currentColor !important;
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M21%2012a9%209%200%201%201-2.64-6.36L21%208%27%2F%3E%3Cpath%20d%3D%27M21%203v5h-5%27%2F%3E%3C%2Fsvg%3E") !important;
+  mask-size: contain !important;
+  mask-repeat: no-repeat !important;
+}
+
 menupopup::part(content),
 panel::part(content) {
   color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
