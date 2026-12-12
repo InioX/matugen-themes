@@ -686,7 +686,8 @@ button.zenux-btn-primary {
   opacity: 1 !important;
 }
 
-#zen-sidebar-foot-buttons .toolbarbutton-icon {
+#zen-sidebar-foot-buttons .toolbarbutton-icon,
+#zen-sidebar-foot-buttons #downloads-indicator-anchor {
   fill: {{colors.primary.default.hex}} !important;
 }
 
