@@ -676,6 +676,10 @@ button.zenux-btn-primary {
   display: none !important;
 }
 
+.zen-library-search-box img {
+  opacity: 1 !important;
+}
+
 .zenux-settings-reset::before {
   content: "" !important;
   width: 16px !important;
