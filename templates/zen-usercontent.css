@@ -277,6 +277,10 @@
     --fxview-text-color-hover: {{colors.on_surface.default.hex}} !important;
     --fxview-primary-action-background: {{colors.primary.default.hex}} !important;
   }
+
+  #input {
+    --input-background-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2012%2012%27%3E%3Cpath%20fill%3D%27%23{{colors.on_surface_variant.default.hex}}%27%20fill-rule%3D%27evenodd%27%20d%3D%27M11.354%2C10.646l-0.707.707L7.295%2C8A4.483%2C4.483%2C0%2C1%2C1%2C9%2C4.5%2C4.458%2C4.458%2C0%2C0%2C1%2C8%2C7.295ZM4.5%2C1A3.5%2C3.5%2C0%2C1%2C0%2C8%2C4.5%2C3.5%2C3.5%2C0%2C0%2C0%2C4.5%2C1Z%27%20transform%3D%27scale(-1%2C1)%20translate(-12%2C0)%27%2F%3E%3C%2Fsvg%3E") !important;
+  }
 }
 
 @-moz-document url-prefix("about:reader") {
