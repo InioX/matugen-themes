@@ -686,6 +686,20 @@ button.zenux-btn-primary {
   opacity: 1 !important;
 }
 
+.zen-workspace-creation-form {
+  --input-background-color: {{colors.surface_container_high.default.hex}} !important;
+  --input-text-color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+}
+
+.zen-workspace-creation-name {
+  --input-background-color: {{colors.surface_container_high.default.hex}} !important;
+}
+
+.zen-workspace-creation-name::placeholder {
+  color: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 80%, {{colors.background.default.hex}} 20%) !important;
+  opacity: 1 !important;
+}
+
 #zen-sidebar-foot-buttons .toolbarbutton-icon,
 #zen-sidebar-foot-buttons #downloads-indicator-anchor {
   fill: {{colors.primary.default.hex}} !important;
