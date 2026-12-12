@@ -711,6 +711,14 @@ button.zenux-btn-primary {
   fill: {{colors.primary.default.hex}} !important;
 }
 
+#library-button-badge,
+.zen-library-download-badge[downloading] {
+  --zen-library-download-badge-mix-color: {{colors.on_primary.default.hex}} !important;
+  --zen-library-widget-progress-color: {{colors.primary.default.hex}} !important;
+  background-color: color-mix(in srgb, {{colors.primary.default.hex}} 20%, {{colors.on_primary.default.hex}} 80%) !important;
+  color: {{colors.primary.default.hex}} !important;
+}
+
 .zenux-settings-reset::before {
   content: "" !important;
   width: 16px !important;
