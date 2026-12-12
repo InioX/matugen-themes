@@ -292,6 +292,14 @@ tooltip {
   --zen-compact-mode-toolbar-outline-color: {{colors.surface_container_highest.default.hex}} !important;
 
   --zen-glance-button-background-base: {{colors.surface_container_high.default.hex}} !important;
+
+  --zen-little-window-open-background: {{colors.surface_container_high.default.hex}} !important;
+  --zen-little-window-container-background: {{colors.surface_container_high.default.hex}} !important;
+  --zen-little-window-open-color: {{colors.primary.default.hex}} !important;
+  --zen-little-window-open-muted-color: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 80%, {{colors.background.default.hex}} 20%) !important;
+  --zen-little-window-open-space-color: {{colors.primary.default.hex}} !important;
+  --zen-little-window-open-shortcut-background: {{colors.primary_container.default.hex}} !important;
+  --zen-little-window-open-shortcut-color: {{colors.on_primary_container.default.hex}} !important;
   --zen-glance-button-hover-background: {{colors.surface_container_highest.default.hex}} !important;
   --zen-glance-browser-background: {{colors.background.default.hex}} !important;
 
