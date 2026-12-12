@@ -676,6 +676,12 @@ button.zenux-btn-primary {
   display: none !important;
 }
 
+#reopen-closed-tabs-panel .search-icon {
+  content: url("chrome://browser/skin/zen-icons/search-glass.svg") !important;
+  width: 16px !important;
+  height: 16px !important;
+}
+
 .zen-library-search-box img {
   opacity: 1 !important;
 }
