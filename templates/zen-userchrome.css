@@ -686,6 +686,10 @@ button.zenux-btn-primary {
   opacity: 1 !important;
 }
 
+#zen-sidebar-foot-buttons .toolbarbutton-icon {
+  fill: {{colors.primary.default.hex}} !important;
+}
+
 .zenux-settings-reset::before {
   content: "" !important;
   width: 16px !important;
