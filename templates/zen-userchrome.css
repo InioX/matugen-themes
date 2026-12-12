@@ -705,6 +705,12 @@ button.zenux-btn-primary {
   fill: {{colors.primary.default.hex}} !important;
 }
 
+#zen-library-button .zen-library-sprite,
+#zen-library-button .zen-library-sprite::before {
+  -moz-context-properties: fill !important;
+  fill: {{colors.primary.default.hex}} !important;
+}
+
 .zenux-settings-reset::before {
   content: "" !important;
   width: 16px !important;
