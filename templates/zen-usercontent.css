@@ -368,6 +368,9 @@
     --button-background-color-hover: {{colors.surface_container_highest.default.hex}} !important;
     --button-background-color-active: {{colors.surface_container_highest.default.hex}} !important;
     --focus-outline-color: {{colors.primary.default.hex}} !important;
+    --focus-ring-color: {{colors.primary.default.hex}} !important;
+    --focus-ring-outline: var(--focus-outline-width, 2px) solid {{colors.primary.default.hex}} !important;
+    --focus-outline: var(--focus-outline-width, 2px) solid {{colors.primary.default.hex}} !important;
     --menu-border-color: {{colors.surface_container_high.default.hex}} !important;
     --menuitem-hover-bg: {{colors.surface_container_high.default.hex}} !important;
     --menuitem-focus-bg: {{colors.surface_container_high.default.hex}} !important;
