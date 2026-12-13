@@ -217,6 +217,8 @@
     --zen-primary-color: {{colors.primary.default.hex}} !important;
     --zen-accent-button-background: {{colors.primary.default.hex}} !important;
     --color-accent-primary: {{colors.primary.default.hex}} !important;
+    --color-accent-primary-selected: {{colors.primary.default.hex}} !important;
+    --text-color-accent-primary-selected: {{colors.on_primary.default.hex}} !important;
     --color-accent-primary-hover: {{colors.primary.default.hex}} !important;
     --color-accent-primary-active: {{colors.primary.default.hex}} !important;
     --table-background-color: {{colors.surface_container.default.hex}} !important;
