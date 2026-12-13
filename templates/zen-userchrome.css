@@ -979,3 +979,13 @@ dialog textarea {
     accent-color: {{colors.primary.default.hex}} !important;
   }
 }
+
+.dialog {
+  --dialog-bg-color: {{colors.surface_container.default.hex}} !important;
+  background-color: {{colors.surface_container.default.hex}} !important;
+}
+
+#editorCommentsSidebar a {
+  color: {{colors.primary.default.hex}} !important;
+}
+
