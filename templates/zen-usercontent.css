@@ -415,6 +415,30 @@
   --comment-bg-color: {{colors.surface_container_high.default.hex}} !important;
 }
 
+.popupMenu,
+.editorParamsToolbar,
+.doorHangerRight {
+  background-color: {{colors.surface_container.default.hex}} !important;
+}
+
+#editorCommentsSidebar {
+  --comment-bg-color: {{colors.surface_container_high.default.hex}} !important;
+}
+
+#editorCommentsSidebarCount {
+  background-color: {{colors.primary_container.default.hex}} !important;
+  color: {{colors.on_primary_container.default.hex}} !important;
+}
+
+.editorParamsSlider::-moz-range-progress,
+.editorParamsSlider::-moz-range-thumb {
+  background-color: {{colors.primary.default.hex}} !important;
+}
+
+.editorParamsSlider::-moz-range-track {
+  background-color: {{colors.surface_container_highest.default.hex}} !important;
+}
+
 @-moz-document url-prefix("about:downloads") {
   /* Icons are external theme SVGs (moz-icon rasterization drops
      context-fill), so silhouette them black on the selected row
