@@ -281,6 +281,27 @@
 
 }
 
+@-moz-document url-prefix("about:checkerboard") {
+  body {
+    background-color: var(--background-color-canvas) !important;
+  }
+
+  #enabled {
+    color: {{colors.error.default.hex}} !important;
+  }
+
+  #enabled.enabled {
+    color: {{colors.primary.default.hex}} !important;
+  }
+
+  table th,
+  table td,
+  #canvas,
+  #active {
+    border-color: {{colors.surface_container_highest.default.hex}} !important;
+  }
+}
+
 @-moz-document url-prefix("about:reader") {
   :root {
     --dark-theme-background: {{colors.background.default.hex}} !important;
