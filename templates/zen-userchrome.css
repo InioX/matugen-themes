@@ -962,3 +962,13 @@ menupopup menuitem[aria-expanded="true"]:not([disabled]) .menu-iconic-text::afte
   background-color: {{colors.surface_container_highest.default.hex}} !important;
 }
 
+dialog button.primary {
+  background-color: {{colors.primary.default.hex}} !important;
+  color: {{colors.on_primary.default.hex}} !important;
+}
+
+dialog input:not([type="range"]):not([type="color"]):not([type="checkbox"]):not([type="radio"]),
+dialog textarea {
+  background-color: {{colors.surface_container_high.default.hex}} !important;
+}
+
