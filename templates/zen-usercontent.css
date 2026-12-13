@@ -160,10 +160,6 @@
     border-color: var(--border-color) !important;
     color: var(--text-color) !important;
   }
-  th {
-    background-color: var(--background-color-box) !important;
-  }
-
   /* === Groups & sections === */
   .group,
   .section,
