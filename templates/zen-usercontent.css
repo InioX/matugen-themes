@@ -527,3 +527,11 @@ dialog textarea {
   stroke: {{colors.on_primary.default.hex}} !important;
 }
 }
+
+@-moz-document regexp("resource://pdf\\.js/web/viewer\\.html.*"),
+               regexp(".*\\.pdf($|[?#].*)") {
+  #scaleSelect {
+    background-color: {{colors.surface_container_high.default.hex}} !important;
+    border-color: {{colors.surface_container_highest.default.hex}} !important;
+  }
+}
