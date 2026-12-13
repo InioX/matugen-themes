@@ -336,12 +336,12 @@
 
 @-moz-document url-prefix("about:addons"),
                url-prefix("chrome://mozapps/content/extensions/") {
-  panel-item[action="preferences"]::part(button) {
-    background-image: url("chrome://browser/skin/zen-icons/settings.svg") !important;
+  panel-item[action="preferences"] {
+    --panel-item-icon: url("chrome://browser/skin/zen-icons/settings.svg");
   }
 
-  panel-item[action="expand"]::part(button) {
-    background-image: url("chrome://browser/skin/zen-icons/manage.svg") !important;
+  panel-item[action="expand"] {
+    --panel-item-icon: url("chrome://browser/skin/zen-icons/manage.svg");
   }
 }
 
