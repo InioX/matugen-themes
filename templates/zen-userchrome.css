@@ -300,6 +300,10 @@ tooltip {
   --zen-little-window-open-space-color: {{colors.primary.default.hex}} !important;
   --zen-little-window-open-shortcut-background: {{colors.primary_container.default.hex}} !important;
   --zen-little-window-open-shortcut-color: {{colors.on_primary_container.default.hex}} !important;
+
+  .zen-swipe-add-space-progress-badge {
+    --toolbox-textcolor: {{colors.on_primary.default.hex}} !important;
+  }
   --zen-glance-button-hover-background: {{colors.surface_container_highest.default.hex}} !important;
   --zen-glance-browser-background: {{colors.background.default.hex}} !important;
 
