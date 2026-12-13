@@ -353,6 +353,15 @@
     --sidebar-narrow-bg-color: {{colors.surface_container.default.hex}} !important;
     --toolbar-border-color: {{colors.surface_container_highest.default.hex}} !important;
     --scrollbar-bg-color: {{colors.surface_container_highest.default.hex}} !important;
+    --scrollbar-color: {{colors.surface_container_highest.default.hex}} !important;
+    --body-bg-color: {{colors.background.default.hex}} !important;
+    --image-hover-border-color: {{colors.primary.default.hex}} !important;
+    --treeitem-bg-color: {{colors.surface_container_high.default.hex}} !important;
+    --treeitem-selected-bg-color: {{colors.primary.default.hex}} !important;
+    --editor-toolbar-bg-color: {{colors.surface_container_high.default.hex}} !important;
+    --doorhanger-separator-color: {{colors.surface_container_highest.default.hex}} !important;
+    --comment-button-focus-border-color: {{colors.surface_container_highest.default.hex}} !important;
+    --icon-color-success: {{colors.primary.default.hex}} !important;
     --color-accent-primary: {{colors.primary.default.hex}} !important;
     --color-accent-primary-selected: {{colors.primary.default.hex}} !important;
     --text-color-accent-primary-selected: {{colors.on_primary.default.hex}} !important;
