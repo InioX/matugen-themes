@@ -868,3 +868,13 @@ menupopup menu[focused="true"]:not([disabled])::after,
 menupopup menuitem[aria-expanded="true"]:not([disabled]) .menu-iconic-text::after {
   fill: {{colors.on_primary.default.hex}} !important;
 }
+
+@-moz-document regexp("resource://pdf\\.js/web/viewer\\.html.*") {
+  :root {
+    --toolbar-bg-color: {{colors.surface_container.default.hex}} !important;
+    --sidebar-toolbar-bg-color: {{colors.surface_container.default.hex}} !important;
+    --sidebar-narrow-bg-color: {{colors.surface_container.default.hex}} !important;
+    --toolbar-border-color: {{colors.surface_container_highest.default.hex}} !important;
+    --scrollbar-bg-color: {{colors.surface_container_highest.default.hex}} !important;
+  }
+}

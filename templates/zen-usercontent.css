@@ -328,12 +328,6 @@
   }
 }
 
-@-moz-document url-prefix("about:processes") {
-  .cpu {
-    --bar-color: {{colors.primary_container.default.hex}} !important;
-  }
-}
-
 @-moz-document url-prefix("about:addons"),
                url-prefix("chrome://mozapps/content/extensions/") {
   panel-item[action="preferences"] {
@@ -342,6 +336,22 @@
 
   panel-item[action="expand"] {
     --panel-item-icon: url("chrome://browser/skin/zen-icons/manage.svg");
+  }
+}
+
+@-moz-document url-prefix("about:processes") {
+  .cpu {
+    --bar-color: {{colors.primary_container.default.hex}} !important;
+  }
+}
+
+@-moz-document regexp("resource://pdf\\.js/web/viewer\\.html.*") {
+  :root {
+    --toolbar-bg-color: {{colors.surface_container.default.hex}} !important;
+    --sidebar-toolbar-bg-color: {{colors.surface_container.default.hex}} !important;
+    --sidebar-narrow-bg-color: {{colors.surface_container.default.hex}} !important;
+    --toolbar-border-color: {{colors.surface_container_highest.default.hex}} !important;
+    --scrollbar-bg-color: {{colors.surface_container_highest.default.hex}} !important;
   }
 }
 
