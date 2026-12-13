@@ -354,6 +354,12 @@
     --toolbar-border-color: {{colors.surface_container_highest.default.hex}} !important;
     --scrollbar-bg-color: {{colors.surface_container_highest.default.hex}} !important;
     --scrollbar-color: {{colors.surface_container_highest.default.hex}} !important;
+    --field-bg-color: {{colors.surface_container_high.default.hex}} !important;
+    --field-border-color: {{colors.surface_container_highest.default.hex}} !important;
+    --button-background-color: {{colors.surface_container_high.default.hex}} !important;
+    --button-background-color-hover: {{colors.surface_container_highest.default.hex}} !important;
+    --button-background-color-active: {{colors.surface_container_highest.default.hex}} !important;
+    --focus-outline-color: {{colors.primary.default.hex}} !important;
     --menu-border-color: {{colors.surface_container_high.default.hex}} !important;
     --menuitem-hover-bg: {{colors.surface_container_high.default.hex}} !important;
     --menuitem-focus-bg: {{colors.surface_container_high.default.hex}} !important;
