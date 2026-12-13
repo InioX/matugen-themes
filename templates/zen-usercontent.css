@@ -548,3 +548,10 @@ dialog textarea {
     background-color: {{colors.surface_container_high.default.hex}} !important;
   }
 }
+
+@-moz-document regexp("resource://pdf\\.js/web/viewer\\.html.*"),
+               regexp(".*\\.pdf($|[?#].*)") {
+  :focus-visible {
+    outline-color: {{colors.primary.default.hex}} !important;
+  }
+}
