@@ -354,6 +354,8 @@
     --toolbar-border-color: {{colors.surface_container_highest.default.hex}} !important;
     --scrollbar-bg-color: {{colors.surface_container_highest.default.hex}} !important;
     --scrollbar-color: {{colors.surface_container_highest.default.hex}} !important;
+    --link-color: {{colors.primary.default.hex}} !important;
+    --comment-count-bg-color: {{colors.primary_container.default.hex}} !important;
     --field-bg-color: {{colors.surface_container_high.default.hex}} !important;
     --field-border-color: {{colors.surface_container_highest.default.hex}} !important;
     --button-background-color: {{colors.surface_container_high.default.hex}} !important;
@@ -399,6 +401,19 @@
   --menu-bg: {{colors.surface_container.default.hex}} !important;
 }
 
+
+.popupMenu {
+  background-color: {{colors.surface_container.default.hex}} !important;
+}
+
+.editToolbar {
+  --editor-toolbar-bg-color: {{colors.surface_container.default.hex}} !important;
+  background-color: {{colors.surface_container.default.hex}} !important;
+}
+
+#commentManagerDialog {
+  --comment-bg-color: {{colors.surface_container_high.default.hex}} !important;
+}
 
 @-moz-document url-prefix("about:downloads") {
   /* Icons are external theme SVGs (moz-icon rasterization drops
