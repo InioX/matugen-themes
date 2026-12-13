@@ -758,6 +758,18 @@ button.zenux-btn-primary {
   stroke: color-mix(in srgb, {{colors.primary.default.hex}} 30%, transparent) !important;
 }
 
+.zen-download-box-animation-icon {
+  fill: {{colors.on_primary.default.hex}} !important;
+}
+
+.zen-download-arc-animation-inner-circle {
+  background-color: {{colors.primary.default.hex}} !important;
+}
+
+.zen-download-arc-animation-icon {
+  background-color: {{colors.on_primary.default.hex}} !important;
+}
+
 .zenux-settings-reset::before {
   content: "" !important;
   width: 16px !important;
