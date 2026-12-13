@@ -321,6 +321,13 @@
   }
 }
 
+@-moz-document url-prefix("about:downloads") {
+  .downloadTypeIcon {
+    -moz-context-properties: fill !important;
+    fill: currentColor !important;
+  }
+}
+
 @-moz-document url("about:compat") {
   body {
     background-color: {{colors.background.default.hex}} !important;
