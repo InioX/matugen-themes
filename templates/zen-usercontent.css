@@ -224,6 +224,7 @@
     --color-accent-primary-hover: {{colors.primary.default.hex}} !important;
     --color-accent-primary-active: {{colors.primary.default.hex}} !important;
     --table-background-color: {{colors.surface_container.default.hex}} !important;
+    --table-row-background-color-alternate: {{colors.surface_container.default.hex}} !important;
   }
 
   moz-toggle {
