@@ -224,6 +224,7 @@
     --table-background-color: {{colors.surface_container.default.hex}} !important;
     --table-row-background-color-alternate: {{colors.surface_container.default.hex}} !important;
     --table-header-text-color: {{colors.on_primary.default.hex}} !important;
+    --background-color-box-info: {{colors.surface_container_high.default.hex}} !important;
   }
 
   moz-toggle {
