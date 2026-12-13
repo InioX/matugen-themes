@@ -268,7 +268,7 @@ panel {
   --button-text-color-menu: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
   --button-text-color-menu-hover: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
   --button-text-color-menu-active: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
-  --button-text-color-menu-disabled: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 80%, {{colors.background.default.hex}} 20%) !important;
+  --button-text-color-menu-disabled: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 45%, {{colors.background.default.hex}} 55%) !important;
 
   scrollbar-color: {{colors.surface_container_highest.default.hex}} {{colors.surface_container.default.hex}} !important;
 }
@@ -462,8 +462,8 @@ menupopup > menuitem:not(.menuitem-iconic):not([_moz-menuactive]):not([aria-expa
 
 menupopup menuitem[disabled="true"],
 menupopup menu[disabled="true"] {
-  color: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 80%, {{colors.background.default.hex}} 20%) !important;
-  fill: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 80%, {{colors.background.default.hex}} 20%) !important;
+  color: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 45%, {{colors.background.default.hex}} 55%) !important;
+  fill: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 45%, {{colors.background.default.hex}} 55%) !important;
 }
 
 menupopup menuitem[_moz-menuactive]:not([disabled]),
@@ -768,8 +768,8 @@ menupopup > menuitem:not(.menuitem-iconic):not([_moz-menuactive]):not([aria-expa
 
 menupopup menuitem[disabled="true"],
 menupopup menu[disabled="true"] {
-  color: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 80%, {{colors.background.default.hex}} 20%) !important;
-  fill: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 80%, {{colors.background.default.hex}} 20%) !important;
+  color: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 45%, {{colors.background.default.hex}} 55%) !important;
+  fill: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 45%, {{colors.background.default.hex}} 55%) !important;
 }
 
 menupopup menuitem[_moz-menuactive]:not([disabled]),
