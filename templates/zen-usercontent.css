@@ -12,6 +12,11 @@
   --background-color-warning: color-mix(in srgb, {{colors.error.default.hex}} 32%, {{colors.surface_container.default.hex}}) !important;
   --background-color-critical: color-mix(in srgb, {{colors.error.default.hex}} 48%, {{colors.surface_container.default.hex}}) !important;
   --icon-color-warning: {{colors.error.default.hex}} !important;
+  --icon-color-critical: {{colors.error.default.hex}} !important;
+  --button-background-color-destructive: {{colors.error.default.hex}} !important;
+  --button-background-color-destructive-hover: {{colors.error.default.hex}} !important;
+  --button-background-color-destructive-active: {{colors.error.default.hex}} !important;
+  --button-text-color-destructive: {{colors.on_error.default.hex}} !important;
 
   /* Accent / Links */
   --in-content-link-color: {{colors.primary.default.hex}} !important;
