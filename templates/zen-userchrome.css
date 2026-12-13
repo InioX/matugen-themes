@@ -454,10 +454,16 @@ panel::part(content) {
   color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
 }
 
-menupopup > menuitem.menuitem-iconic:not([_moz-menuactive]):not([aria-expanded="true"]):not([open="true"]):not([_focused="true"]):not([focused="true"]),
-menupopup > menuitem:not(.menuitem-iconic):not([_moz-menuactive]):not([aria-expanded="true"]):not([open="true"]):not([_focused="true"]):not([focused="true"]) {
+menupopup > menuitem.menuitem-iconic:not([_moz-menuactive]):not([aria-expanded="true"]):not([open="true"]):not([_focused="true"]):not([focused="true"]):not([disabled]),
+menupopup > menuitem:not(.menuitem-iconic):not([_moz-menuactive]):not([aria-expanded="true"]):not([open="true"]):not([_focused="true"]):not([focused="true"]):not([disabled]) {
   color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
   fill: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+}
+
+menupopup menuitem[disabled="true"],
+menupopup menu[disabled="true"] {
+  color: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 80%, {{colors.background.default.hex}} 20%) !important;
+  fill: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 80%, {{colors.background.default.hex}} 20%) !important;
 }
 
 menupopup menuitem[_moz-menuactive]:not([disabled]),
@@ -468,46 +474,46 @@ menupopup menu[_moz-menuactive]:not([disabled]) {
   stroke: {{colors.on_primary.default.hex}} !important;
 }
 
-menupopup menuitem[_moz-menuactive] > .menu-text,
-menupopup menuitem[_moz-menuactive] > .menu-iconic-text {
+menupopup menuitem[_moz-menuactive]:not([disabled]) > .menu-text,
+menupopup menuitem[_moz-menuactive]:not([disabled]) > .menu-iconic-text {
   color: {{colors.on_primary.default.hex}} !important;
 }
 
-menupopup menuitem[aria-expanded="true"],
-menupopup menu[aria-expanded="true"],
-menupopup menuitem[open="true"],
-menupopup menu[open="true"],
-menupopup menuitem[focused="true"],
-menupopup menu[focused="true"],
-menupopup menuitem[_focused="true"],
-menupopup menu[_focused="true"] {
+menupopup menuitem[aria-expanded="true"]:not([disabled]),
+menupopup menu[aria-expanded="true"]:not([disabled]),
+menupopup menuitem[open="true"]:not([disabled]),
+menupopup menu[open="true"]:not([disabled]),
+menupopup menuitem[focused="true"]:not([disabled]),
+menupopup menu[focused="true"]:not([disabled]),
+menupopup menuitem[_focused="true"]:not([disabled]),
+menupopup menu[_focused="true"]:not([disabled]) {
   background-color: {{colors.primary.default.hex}} !important;
   color: {{colors.on_primary.default.hex}} !important;
   fill: {{colors.on_primary.default.hex}} !important;
   stroke: {{colors.on_primary.default.hex}} !important;
 }
 
-menupopup menuitem[aria-expanded="true"] > :not(menupopup),
-menupopup menu[aria-expanded="true"] > :not(menupopup),
-menupopup menuitem[open="true"] > :not(menupopup),
-menupopup menu[open="true"] > :not(menupopup),
-menupopup menuitem[_focused="true"] > :not(menupopup),
-menupopup menu[_focused="true"] > :not(menupopup),
-menupopup menuitem[focused="true"] > :not(menupopup),
-menupopup menu[focused="true"] > :not(menupopup),
-menupopup menuitem:hover > .menu-text,
-menupopup menuitem:hover > .menu-iconic-text {
+menupopup menuitem[aria-expanded="true"]:not([disabled]) > :not(menupopup),
+menupopup menu[aria-expanded="true"]:not([disabled]) > :not(menupopup),
+menupopup menuitem[open="true"]:not([disabled]) > :not(menupopup),
+menupopup menu[open="true"]:not([disabled]) > :not(menupopup),
+menupopup menuitem[_focused="true"]:not([disabled]) > :not(menupopup),
+menupopup menu[_focused="true"]:not([disabled]) > :not(menupopup),
+menupopup menuitem[focused="true"]:not([disabled]) > :not(menupopup),
+menupopup menu[focused="true"]:not([disabled]) > :not(menupopup),
+menupopup menuitem:hover:not([disabled]) > .menu-text,
+menupopup menuitem:hover:not([disabled]) > .menu-iconic-text {
   color: {{colors.on_primary.default.hex}} !important;
   fill: {{colors.on_primary.default.hex}} !important;
   stroke: {{colors.on_primary.default.hex}} !important;
 }
 
-menupopup menu[aria-expanded="true"]::after,
-menupopup menu[open="true"]::after,
-menupopup menu[_moz-menuactive]::after,
-menupopup menu[_focused="true"]::after,
-menupopup menu[focused="true"]::after,
-menupopup menuitem[aria-expanded="true"] .menu-iconic-text::after {
+menupopup menu[aria-expanded="true"]:not([disabled])::after,
+menupopup menu[open="true"]:not([disabled])::after,
+menupopup menu[_moz-menuactive]:not([disabled])::after,
+menupopup menu[_focused="true"]:not([disabled])::after,
+menupopup menu[focused="true"]:not([disabled])::after,
+menupopup menuitem[aria-expanded="true"]:not([disabled]) .menu-iconic-text::after {
   fill: {{colors.on_primary.default.hex}} !important;
   fill-opacity: 1 !important;
 }
@@ -752,12 +758,18 @@ panel::part(content) {
   color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
 }
 
-#contentAreaContextMenu menuitem:not([_moz-menuactive]):not([aria-expanded="true"]):not([open="true"]):not([_focused="true"]):not([focused="true"]),
-#contentAreaContextMenu menu:not([_moz-menuactive]):not([aria-expanded="true"]):not([open="true"]):not([_focused="true"]):not([focused="true"]),
-menupopup > menuitem.menuitem-iconic:not([_moz-menuactive]):not([aria-expanded="true"]):not([open="true"]):not([_focused="true"]):not([focused="true"]),
-menupopup > menuitem:not(.menuitem-iconic):not([_moz-menuactive]):not([aria-expanded="true"]):not([open="true"]):not([_focused="true"]):not([focused="true"]) {
+#contentAreaContextMenu menuitem:not([_moz-menuactive]):not([aria-expanded="true"]):not([open="true"]):not([_focused="true"]):not([focused="true"]):not([disabled]),
+#contentAreaContextMenu menu:not([_moz-menuactive]):not([aria-expanded="true"]):not([open="true"]):not([_focused="true"]):not([focused="true"]):not([disabled]),
+menupopup > menuitem.menuitem-iconic:not([_moz-menuactive]):not([aria-expanded="true"]):not([open="true"]):not([_focused="true"]):not([focused="true"]):not([disabled]),
+menupopup > menuitem:not(.menuitem-iconic):not([_moz-menuactive]):not([aria-expanded="true"]):not([open="true"]):not([_focused="true"]):not([focused="true"]):not([disabled]) {
   color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
   fill: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+}
+
+menupopup menuitem[disabled="true"],
+menupopup menu[disabled="true"] {
+  color: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 80%, {{colors.background.default.hex}} 20%) !important;
+  fill: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 80%, {{colors.background.default.hex}} 20%) !important;
 }
 
 menupopup menuitem[_moz-menuactive]:not([disabled]),
@@ -768,63 +780,63 @@ menupopup menu[_moz-menuactive]:not([disabled]) {
   stroke: {{colors.on_primary.default.hex}} !important;
 }
 
-#contentAreaContextMenu menuitem[_moz-menuactive],
-#contentAreaContextMenu menuitem[_moz-menuactive] .menu-icon,
-#contentAreaContextMenu menuitem[_moz-menuactive] .menu-iconic-icon {
+#contentAreaContextMenu menuitem[_moz-menuactive]:not([disabled]),
+#contentAreaContextMenu menuitem[_moz-menuactive]:not([disabled]) .menu-icon,
+#contentAreaContextMenu menuitem[_moz-menuactive]:not([disabled]) .menu-iconic-icon {
   color: {{colors.on_primary.default.hex}} !important;
   fill: {{colors.on_primary.default.hex}} !important;
   stroke: {{colors.on_primary.default.hex}} !important;
 }
 
-#contentAreaContextMenu menuitem[_moz-menuactive]::before,
-#contentAreaContextMenu menuitem[_moz-menuactive] > .menu-icon,
-#contentAreaContextMenu menuitem[_moz-menuactive] > .menu-iconic-icon,
-#contentAreaContextMenu menuitem[_moz-menuactive] > .menu-iconic-text {
+#contentAreaContextMenu menuitem[_moz-menuactive]:not([disabled])::before,
+#contentAreaContextMenu menuitem[_moz-menuactive]:not([disabled]) > .menu-icon,
+#contentAreaContextMenu menuitem[_moz-menuactive]:not([disabled]) > .menu-iconic-icon,
+#contentAreaContextMenu menuitem[_moz-menuactive]:not([disabled]) > .menu-iconic-text {
   fill: {{colors.on_primary.default.hex}} !important;
   stroke: {{colors.on_primary.default.hex}} !important;
 }
 
-#contentAreaContextMenu menuitem[_moz-menuactive] > .menu-text,
-#contentAreaContextMenu menuitem[_moz-menuactive] > .menu-iconic-text,
-menupopup menuitem[_moz-menuactive] > .menu-text,
-menupopup menuitem[_moz-menuactive] > .menu-iconic-text {
+#contentAreaContextMenu menuitem[_moz-menuactive]:not([disabled]) > .menu-text,
+#contentAreaContextMenu menuitem[_moz-menuactive]:not([disabled]) > .menu-iconic-text,
+menupopup menuitem[_moz-menuactive]:not([disabled]) > .menu-text,
+menupopup menuitem[_moz-menuactive]:not([disabled]) > .menu-iconic-text {
   color: {{colors.on_primary.default.hex}} !important;
 }
 
-menupopup menuitem[aria-expanded="true"],
-menupopup menu[aria-expanded="true"],
-menupopup menuitem[open="true"],
-menupopup menu[open="true"],
-menupopup menuitem[focused="true"],
-menupopup menu[focused="true"],
-menupopup menuitem[_focused="true"],
-menupopup menu[_focused="true"] {
+menupopup menuitem[aria-expanded="true"]:not([disabled]),
+menupopup menu[aria-expanded="true"]:not([disabled]),
+menupopup menuitem[open="true"]:not([disabled]),
+menupopup menu[open="true"]:not([disabled]),
+menupopup menuitem[focused="true"]:not([disabled]),
+menupopup menu[focused="true"]:not([disabled]),
+menupopup menuitem[_focused="true"]:not([disabled]),
+menupopup menu[_focused="true"]:not([disabled]) {
   background-color: {{colors.primary.default.hex}} !important;
   color: {{colors.on_primary.default.hex}} !important;
   fill: {{colors.on_primary.default.hex}} !important;
   stroke: {{colors.on_primary.default.hex}} !important;
 }
 
-menupopup menuitem[aria-expanded="true"] > :not(menupopup),
-menupopup menu[aria-expanded="true"] > :not(menupopup),
-menupopup menuitem[open="true"] > :not(menupopup),
-menupopup menu[open="true"] > :not(menupopup),
-menupopup menuitem[_focused="true"] > :not(menupopup),
-menupopup menu[_focused="true"] > :not(menupopup),
-menupopup menuitem[focused="true"] > :not(menupopup),
-menupopup menu[focused="true"] > :not(menupopup),
-menupopup menuitem:hover > .menu-text,
-menupopup menuitem:hover > .menu-iconic-text {
+menupopup menuitem[aria-expanded="true"]:not([disabled]) > :not(menupopup),
+menupopup menu[aria-expanded="true"]:not([disabled]) > :not(menupopup),
+menupopup menuitem[open="true"]:not([disabled]) > :not(menupopup),
+menupopup menu[open="true"]:not([disabled]) > :not(menupopup),
+menupopup menuitem[_focused="true"]:not([disabled]) > :not(menupopup),
+menupopup menu[_focused="true"]:not([disabled]) > :not(menupopup),
+menupopup menuitem[focused="true"]:not([disabled]) > :not(menupopup),
+menupopup menu[focused="true"]:not([disabled]) > :not(menupopup),
+menupopup menuitem:hover:not([disabled]) > .menu-text,
+menupopup menuitem:hover:not([disabled]) > .menu-iconic-text {
   color: {{colors.on_primary.default.hex}} !important;
   fill: {{colors.on_primary.default.hex}} !important;
   stroke: {{colors.on_primary.default.hex}} !important;
 }
 
-menupopup menu[aria-expanded="true"]::after,
-menupopup menu[open="true"]::after,
-menupopup menu[_moz-menuactive]::after,
-menupopup menu[_focused="true"]::after,
-menupopup menu[focused="true"]::after,
-menupopup menuitem[aria-expanded="true"] .menu-iconic-text::after {
+menupopup menu[aria-expanded="true"]:not([disabled])::after,
+menupopup menu[open="true"]:not([disabled])::after,
+menupopup menu[_moz-menuactive]:not([disabled])::after,
+menupopup menu[_focused="true"]:not([disabled])::after,
+menupopup menu[focused="true"]:not([disabled])::after,
+menupopup menuitem[aria-expanded="true"]:not([disabled]) .menu-iconic-text::after {
   fill: {{colors.on_primary.default.hex}} !important;
 }
