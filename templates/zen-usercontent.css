@@ -485,3 +485,10 @@ dialog textarea {
     color: {{colors.on_primary.default.hex}} !important;
   }
 }
+
+@-moz-document regexp("resource://pdf\\.js/web/viewer\\.html.*"),
+               regexp(".*\\.pdf($|[?#].*)") {
+  dialog input[type="checkbox"] {
+    accent-color: {{colors.primary.default.hex}} !important;
+  }
+}
