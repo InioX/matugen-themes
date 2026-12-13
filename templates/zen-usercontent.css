@@ -322,9 +322,11 @@
 }
 
 @-moz-document url-prefix("about:downloads") {
-  .downloadTypeIcon {
-    -moz-context-properties: fill !important;
-    fill: currentColor !important;
+  /* Icons are external theme SVGs (moz-icon rasterization drops
+     context-fill), so silhouette them black on the selected row
+     where the row text is on_primary. */
+  richlistitem[selected] .downloadTypeIcon {
+    filter: brightness(0) !important;
   }
 }
 
