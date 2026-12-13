@@ -223,8 +223,7 @@
     --color-accent-primary: {{colors.primary.default.hex}} !important;
     --color-accent-primary-hover: {{colors.primary.default.hex}} !important;
     --color-accent-primary-active: {{colors.primary.default.hex}} !important;
-    --table-header-background-color: {{colors.surface_container_high.default.hex}} !important;
-    --table-header-text-color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+    --table-background-color: {{colors.surface_container.default.hex}} !important;
   }
 
   moz-toggle {
