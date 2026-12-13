@@ -354,6 +354,8 @@
     --toolbar-border-color: {{colors.surface_container_highest.default.hex}} !important;
     --scrollbar-bg-color: {{colors.surface_container_highest.default.hex}} !important;
     --scrollbar-color: {{colors.surface_container_highest.default.hex}} !important;
+    --signature-bg: {{colors.surface_container_high.default.hex}} !important;
+    --primary-color: {{colors.primary.default.hex}} !important;
     --doorhanger-bg-color: {{colors.surface_container.default.hex}} !important;
     --doorhanger-border-color: {{colors.surface_container_highest.default.hex}} !important;
     --progressBar-color: {{colors.primary.default.hex}} !important;
@@ -446,7 +448,8 @@
   background-color: {{colors.surface_container_highest.default.hex}} !important;
 }
 
-dialog button.primary {
+dialog button.primary,
+dialog .primaryButton {
   background-color: {{colors.primary.default.hex}} !important;
   color: {{colors.on_primary.default.hex}} !important;
 }
@@ -533,5 +536,12 @@ dialog textarea {
   #scaleSelect {
     background-color: {{colors.surface_container_high.default.hex}} !important;
     border-color: {{colors.surface_container_highest.default.hex}} !important;
+  }
+}
+
+@-moz-document regexp("resource://pdf\\.js/web/viewer\\.html.*"),
+               regexp(".*\\.pdf($|[?#].*)") {
+  #addSignatureActionContainer > [role="tabpanel"] {
+    background-color: {{colors.surface_container_high.default.hex}} !important;
   }
 }
