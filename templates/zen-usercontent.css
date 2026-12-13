@@ -321,6 +321,12 @@
   }
 }
 
+@-moz-document url-prefix("about:processes") {
+  .cpu {
+    --bar-color: {{colors.primary_container.default.hex}} !important;
+  }
+}
+
 @-moz-document url-prefix("about:downloads") {
   /* Icons are external theme SVGs (moz-icon rasterization drops
      context-fill), so silhouette them black on the selected row
