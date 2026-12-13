@@ -301,6 +301,19 @@ tooltip {
   --zen-little-window-open-shortcut-background: {{colors.primary_container.default.hex}} !important;
   --zen-little-window-open-shortcut-color: {{colors.on_primary_container.default.hex}} !important;
 
+  --zen-dialog-background: {{colors.surface_container.default.hex}} !important;
+  --zen-dialog-border-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.08) !important;
+  --zen-panel-translucent-background: rgba({{colors.surface_container.default.red}}, {{colors.surface_container.default.green}}, {{colors.surface_container.default.blue}}, 0.65) !important;
+  --zen-library-media-preview-panel-background: {{colors.surface_container.default.hex}} !important;
+  --zen-boosts-zap-bar-background: {{colors.surface_container.default.hex}} !important;
+  --zen-share-badge-background: {{colors.surface_container_high.default.hex}} !important;
+  --zen-browser-content-background: {{colors.background.default.hex}} !important;
+  --zen-library-tab-toggle-background: {{colors.surface_container_high.default.hex}} !important;
+  --zen-preferences-button-background: {{colors.surface_container_high.default.hex}} !important;
+  --zen-bookmark-panel-favicon-container-background: {{colors.surface_container_high.default.hex}} !important;
+  --zen-library-boost-icon-background: {{colors.surface_container_high.default.hex}} !important;
+  --zen-workspace-scroll-to-tab-color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+
   .zen-swipe-add-space-progress-badge {
     --toolbox-textcolor: {{colors.on_primary.default.hex}} !important;
   }
