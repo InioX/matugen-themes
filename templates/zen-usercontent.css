@@ -345,7 +345,8 @@
   }
 }
 
-@-moz-document regexp("resource://pdf\\.js/web/viewer\\.html.*") {
+@-moz-document regexp("resource://pdf\\.js/web/viewer\\.html.*"),
+               regexp(".*\\.pdf($|[?#].*)") {
   :root {
     --toolbar-bg-color: {{colors.surface_container.default.hex}} !important;
     --sidebar-toolbar-bg-color: {{colors.surface_container.default.hex}} !important;

@@ -869,7 +869,8 @@ menupopup menuitem[aria-expanded="true"]:not([disabled]) .menu-iconic-text::afte
   fill: {{colors.on_primary.default.hex}} !important;
 }
 
-@-moz-document regexp("resource://pdf\\.js/web/viewer\\.html.*") {
+@-moz-document regexp("resource://pdf\\.js/web/viewer\\.html.*"),
+               regexp(".*\\.pdf($|[?#].*)") {
   :root {
     --toolbar-bg-color: {{colors.surface_container.default.hex}} !important;
     --sidebar-toolbar-bg-color: {{colors.surface_container.default.hex}} !important;
