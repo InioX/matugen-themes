@@ -727,6 +727,11 @@ button.zenux-btn-primary {
   color: {{colors.primary.default.hex}} !important;
 }
 
+#library-button-badge .zen-library-download-progress-track,
+.zen-library-download-badge[downloading] .zen-library-download-progress-track {
+  stroke: color-mix(in srgb, {{colors.primary.default.hex}} 30%, transparent) !important;
+}
+
 .zenux-settings-reset::before {
   content: "" !important;
   width: 16px !important;
