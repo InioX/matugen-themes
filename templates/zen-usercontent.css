@@ -282,6 +282,13 @@
 }
 
 
+@-moz-document url("about:compat") {
+  .tab.active {
+    color: {{colors.primary.default.hex}} !important;
+    border-block-end-color: {{colors.primary.default.hex}} !important;
+  }
+}
+
 @-moz-document url-prefix("about:checkerboard") {
   body {
     background-color: var(--background-color-canvas) !important;
