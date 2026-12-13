@@ -334,6 +334,17 @@
   }
 }
 
+@-moz-document url-prefix("about:addons"),
+               url-prefix("chrome://mozapps/content/extensions/") {
+  panel-item[action="preferences"]::part(button) {
+    background-image: url("chrome://browser/skin/zen-icons/settings.svg") !important;
+  }
+
+  panel-item[action="expand"]::part(button) {
+    background-image: url("chrome://browser/skin/zen-icons/manage.svg") !important;
+  }
+}
+
 @-moz-document url-prefix("about:downloads") {
   /* Icons are external theme SVGs (moz-icon rasterization drops
      context-fill), so silhouette them black on the selected row
