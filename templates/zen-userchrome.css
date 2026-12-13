@@ -460,8 +460,8 @@ menupopup > menuitem:not(.menuitem-iconic):not([_moz-menuactive]):not([aria-expa
   fill: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
 }
 
-menupopup menuitem[disabled="true"],
-menupopup menu[disabled="true"] {
+menupopup menuitem[disabled],
+menupopup menu[disabled] {
   color: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 45%, {{colors.background.default.hex}} 55%) !important;
   fill: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 45%, {{colors.background.default.hex}} 55%) !important;
 }
@@ -766,8 +766,8 @@ menupopup > menuitem:not(.menuitem-iconic):not([_moz-menuactive]):not([aria-expa
   fill: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
 }
 
-menupopup menuitem[disabled="true"],
-menupopup menu[disabled="true"] {
+menupopup menuitem[disabled],
+menupopup menu[disabled] {
   color: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 45%, {{colors.background.default.hex}} 55%) !important;
   fill: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 45%, {{colors.background.default.hex}} 55%) !important;
 }
