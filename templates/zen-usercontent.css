@@ -291,10 +291,6 @@
     --selected-tab-text-color: {{colors.primary.default.hex}} !important;
   }
 
-  .tab.active {
-    color: {{colors.primary.default.hex}} !important;
-    border-block-end-color: {{colors.primary.default.hex}} !important;
-  }
 }
 
 @-moz-document url-prefix("about:checkerboard") {
