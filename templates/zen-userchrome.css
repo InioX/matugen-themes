@@ -877,5 +877,13 @@ menupopup menuitem[aria-expanded="true"]:not([disabled]) .menu-iconic-text::afte
     --sidebar-narrow-bg-color: {{colors.surface_container.default.hex}} !important;
     --toolbar-border-color: {{colors.surface_container_highest.default.hex}} !important;
     --scrollbar-bg-color: {{colors.surface_container_highest.default.hex}} !important;
+    --color-accent-primary: {{colors.primary.default.hex}} !important;
+    --color-accent-primary-selected: {{colors.primary.default.hex}} !important;
+    --text-color-accent-primary-selected: {{colors.on_primary.default.hex}} !important;
+    --sidebar-bg-color: {{colors.surface_container.default.hex}} !important;
+    --image-current-border-color: {{colors.primary.default.hex}} !important;
+    --image-current-page-number-fg: {{colors.on_primary.default.hex}} !important;
+    --new-badge-bg: {{colors.primary.default.hex}} !important;
+    --new-badge-color: {{colors.on_primary.default.hex}} !important;
   }
 }
