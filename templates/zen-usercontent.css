@@ -359,7 +359,8 @@
   }
 }
 
-@-moz-document url("about:profiles") {
+@-moz-document url("about:profiles"),
+               url-prefix("about:support") {
   th {
     color: {{colors.on_primary.default.hex}} !important;
   }
