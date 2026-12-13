@@ -974,7 +974,8 @@ dialog textarea {
 
 @-moz-document regexp("resource://pdf\\.js/web/viewer\\.html.*"),
                regexp(".*\\.pdf($|[?#].*)") {
-  dialog input[type="checkbox"] {
+  dialog input[type="checkbox"],
+  #thumbnailsView input[type="checkbox"] {
     accent-color: {{colors.primary.default.hex}} !important;
   }
 }
