@@ -370,11 +370,17 @@
   --image-current-page-number-bg: {{colors.primary.default.hex}} !important;
   --image-current-page-number-fg: {{colors.on_primary.default.hex}} !important;
   --button-focus-outline-color: {{colors.primary.default.hex}} !important;
+  --header-bg: {{colors.surface_container.default.hex}} !important;
 }
 
 :root {
   --menu-bg: {{colors.surface_container.default.hex}} !important;
 }
+
+.popupMenu {
+  --menu-bg: {{colors.surface_container.default.hex}} !important;
+}
+
 
 @-moz-document url-prefix("about:downloads") {
   /* Icons are external theme SVGs (moz-icon rasterization drops
