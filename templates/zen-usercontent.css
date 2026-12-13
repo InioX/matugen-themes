@@ -281,7 +281,8 @@
 
 }
 
-@-moz-document url-prefix("about:compat") {
+@-moz-document url-prefix("about:compat"),
+               regexp("moz-extension://[^/]+/about-compat/aboutCompat\\.html") {
   :root {
     --background-color: {{colors.background.default.hex}} !important;
     --text-color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
