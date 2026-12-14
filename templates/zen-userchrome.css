@@ -1090,6 +1090,12 @@ dialog textarea {
     --theme-selection-background-hover: {{colors.surface_container_high.default.hex}} !important;
     --theme-highlight-blue: {{colors.primary.default.hex}} !important;
     --theme-toolbarbutton-checked-color: {{colors.primary.default.hex}} !important;
+    --theme-focus-outline-color: {{colors.primary.default.hex}} !important;
+    --console-repeat-bubble-background: {{colors.primary_container.default.hex}} !important;
+    --theme-warning-background: {{colors.secondary_container.default.hex}} !important;
+    --theme-warning-color: {{colors.on_secondary_container.default.hex}} !important;
+    --theme-error-background: {{colors.error_container.default.hex}} !important;
+    --theme-error-color: {{colors.on_error_container.default.hex}} !important;
   }
 }
 
