@@ -1050,3 +1050,8 @@ dialog textarea {
     outline-color: {{colors.primary.default.hex}} !important;
   }
 }
+
+.pointerlockfswarning {
+  background-color: rgba({{colors.surface_container.default.red}}, {{colors.surface_container.default.green}}, {{colors.surface_container.default.blue}}, 0.9) !important;
+  color: {{colors.on_surface.default.hex}} !important;
+}
