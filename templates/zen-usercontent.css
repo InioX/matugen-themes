@@ -575,8 +575,8 @@ dialog textarea {
     --theme-toolbar-background: {{colors.surface_container_low.default.hex}} !important;
     --theme-toolbar-alternate-background: {{colors.surface_container_low.default.hex}} !important;
     --tab-line-selected-color: {{colors.primary.default.hex}} !important;
-    --theme-selection-background: {{colors.surface_container_high.default.hex}} !important;
-    --theme-selection-color: {{colors.on_surface.default.hex}} !important;
+    --theme-selection-background: {{colors.primary_container.default.hex}} !important;
+    --theme-selection-color: {{colors.on_primary_container.default.hex}} !important;
     --theme-icon-checked-color: {{colors.primary.default.hex}} !important;
     --theme-toolbar-selected-color: {{colors.primary.default.hex}} !important;
     --rule-header-background-color: {{colors.surface_container_low.default.hex}} !important;
