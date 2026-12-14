@@ -5,9 +5,18 @@
   /* NEW design tokens (Firefox 130+) */
   --text-color: {{colors.on_surface.default.hex}} !important;
   --background-color-canvas: {{colors.surface.default.hex}} !important;
-  --background-color-box: {{colors.surface_dim.default.hex}} !important;
+  --background-color-box: {{colors.surface_container.default.hex}} !important;
   --text-color-secondary: {{colors.on_surface_variant.default.hex}} !important;
-  --border-color: {{colors.surface.default.hex}} !important;
+  --border-color: {{colors.surface_container_high.default.hex}} !important;
+  --background-color-information: color-mix(in srgb, {{colors.primary.default.hex}} 25%, {{colors.surface_container.default.hex}}) !important;
+  --background-color-warning: color-mix(in srgb, {{colors.error.default.hex}} 32%, {{colors.surface_container.default.hex}}) !important;
+  --background-color-critical: color-mix(in srgb, {{colors.error.default.hex}} 48%, {{colors.surface_container.default.hex}}) !important;
+  --icon-color-warning: {{colors.error.default.hex}} !important;
+  --icon-color-critical: {{colors.error.default.hex}} !important;
+  --button-background-color-destructive: {{colors.error.default.hex}} !important;
+  --button-background-color-destructive-hover: {{colors.error.default.hex}} !important;
+  --button-background-color-destructive-active: {{colors.error.default.hex}} !important;
+  --button-text-color-destructive: {{colors.on_error.default.hex}} !important;
 
   /* Accent / Links */
   --in-content-link-color: {{colors.primary.default.hex}} !important;
@@ -21,13 +30,13 @@
   --in-content-button-background-hover: {{colors.surface_container_high.default.hex}} !important;
   --in-content-button-background-active: {{colors.surface_container_highest.default.hex}} !important;
   --in-content-button-text-color: {{colors.on_surface.default.hex}} !important;
-  --in-content-button-border-color: {{colors.surface.default.hex}} !important;
+  --in-content-button-border-color: {{colors.surface_container_high.default.hex}} !important;
 
   /* Backgrounds & surfaces */
   --in-content-bg: {{colors.surface.default.hex}} !important;
   --in-content-bg-hover: {{colors.surface_container.default.hex}} !important;
   --in-content-bg-active: {{colors.surface_container_high.default.hex}} !important;
-  --in-content-border: {{colors.surface.default.hex}} !important;
+  --in-content-border: {{colors.surface_container_high.default.hex}} !important;
   --in-content-deemphasized-text: {{colors.on_surface_variant.default.hex}} !important;
   --in-content-text: {{colors.on_surface.default.hex}} !important;
   --in-content-text-disabled: {{colors.on_surface_variant.default.hex}} !important;
@@ -36,14 +45,14 @@
   --in-content-heading-color: {{colors.on_surface.default.hex}} !important;
 
   /* Input fields */
-  --in-content-input-bg: {{colors.surface_dim.default.hex}} !important;
-  --in-content-input-border-color: {{colors.surface.default.hex}} !important;
+  --in-content-input-bg: {{colors.surface_container.default.hex}} !important;
+  --in-content-input-border-color: {{colors.surface_container_high.default.hex}} !important;
   --in-content-input-border-color-focus: {{colors.primary.default.hex}} !important;
 
   /* Checkboxes */
   --checkbox-checked-bgcolor: {{colors.primary.default.hex}} !important;
   --checkbox-checked-border-color: {{colors.primary.default.hex}} !important;
-  --checkbox-unchecked-border-color: {{colors.surface.default.hex}} !important;
+  --checkbox-unchecked-border-color: {{colors.surface_container_high.default.hex}} !important;
 
   /* Radios */
   --radio-checked-bgcolor: {{colors.primary.default.hex}} !important;
@@ -52,7 +61,7 @@
   /* Menus / Arrow panels */
   --arrowpanel-background: {{colors.surface_container.default.hex}} !important;
   --arrowpanel-color: {{colors.on_surface.default.hex}} !important;
-  --arrowpanel-border-color: {{colors.surface.default.hex}} !important;
+  --arrowpanel-border-color: {{colors.surface_container_high.default.hex}} !important;
 }
 
 /* Selection highlight */
@@ -71,12 +80,16 @@
                url-prefix("about:rights"),
                url-prefix("about:support"),
                url-prefix("about:translation"),
+               url-prefix("about:protections"),
+               url-prefix("about:permissions"),
+               url-prefix("about:sessionrestore"),
                url-prefix("chrome://mozapps/content/extensions/") {
 
   body,
   html {
     background-color: var(--background-color-canvas) !important;
     color: var(--text-color) !important;
+    scrollbar-color: {{colors.surface_container_highest.default.hex}} {{colors.surface_dim.default.hex}} !important;
   }
 
   /* === Links === */
@@ -99,15 +112,7 @@
 
   /* === Buttons === */
   button {
-    background-color: var(--in-content-button-background) !important;
-    color: var(--text-color) !important;
     border-color: var(--in-content-button-border-color) !important;
-  }
-  button:hover {
-    background-color: var(--in-content-button-background-hover) !important;
-  }
-  button:active {
-    background-color: var(--in-content-button-background-active) !important;
   }
   button[primary],
   button.primary,
@@ -160,10 +165,6 @@
     border-color: var(--border-color) !important;
     color: var(--text-color) !important;
   }
-  th {
-    background-color: var(--background-color-box) !important;
-  }
-
   /* === Groups & sections === */
   .group,
   .section,
@@ -197,13 +198,6 @@
   }
 
   /* === Scrollbar === */
-  scrollbar {
-    background-color: var(--background-color-canvas) !important;
-  }
-  scrollbar thumb {
-    background-color: var(--border-color) !important;
-  }
-
   /* === About:preferences sidebar === */
   #categories {
     background-color: var(--background-color-canvas) !important;
@@ -218,5 +212,520 @@
   .addon-description,
   .addon-detail {
     color: var(--text-color) !important;
+  }
+}
+
+/* Tier 4: New Tab/Home, Firefox View, Reader (see below) */
+
+@-moz-document url-prefix("about:") {
+  :root {
+    --zen-primary-color: {{colors.primary.default.hex}} !important;
+    --zen-accent-button-background: {{colors.primary.default.hex}} !important;
+    --color-accent-primary: {{colors.primary.default.hex}} !important;
+    --color-accent-primary-selected: {{colors.primary.default.hex}} !important;
+    --text-color-accent-primary-selected: {{colors.on_primary.default.hex}} !important;
+    --color-accent-primary-hover: {{colors.primary.default.hex}} !important;
+    --color-accent-primary-active: {{colors.primary.default.hex}} !important;
+    --table-background-color: {{colors.surface_container.default.hex}} !important;
+    --table-row-background-color-alternate: {{colors.surface_container.default.hex}} !important;
+    --table-header-background-color: {{colors.surface_container_high.default.hex}} !important;
+    --table-header-text-color: {{colors.on_surface.default.hex}} !important;
+    --background-color-box-info: {{colors.surface_container_high.default.hex}} !important;
+  }
+
+  moz-toggle {
+    --toggle-background-color: {{colors.surface_container_high.default.hex}} !important;
+    --toggle-background-color-pressed: {{colors.primary.default.hex}} !important;
+    --toggle-background-color-pressed-hover: color-mix(in srgb, {{colors.primary.default.hex}} 70%, transparent) !important;
+    --toggle-background-color-pressed-active: {{colors.primary.default.hex}} !important;
+    --toggle-dot-background-color-on-pressed: {{colors.on_primary.default.hex}} !important;
+    --toggle-border-color: {{colors.surface_container_highest.default.hex}} !important;
+    --toggle-dot-background-color: {{colors.on_surface_variant.default.hex}} !important;
+  }
+}
+
+@-moz-document url-prefix("about:newtab"),
+               url-prefix("about:home") {
+  :root {
+    --newtab-background-color: {{colors.background.default.hex}} !important;
+    --newtab-background-color-secondary: {{colors.surface_container.default.hex}} !important;
+    --newtab-background-card: {{colors.surface_container.default.hex}} !important;
+    --newtab-text-primary-color: {{colors.on_surface.default.hex}} !important;
+    --newtab-text-secondary-color: {{colors.on_surface_variant.default.hex}} !important;
+    --newtab-text-secondary-text: {{colors.on_surface_variant.default.hex}} !important;
+    --newtab-primary-action-background: {{colors.primary.default.hex}} !important;
+    --newtab-primary-action-background-dimmed: {{colors.surface_container_high.default.hex}} !important;
+    --newtab-primary-element-text-color: {{colors.on_primary.default.hex}} !important;
+    --newtab-element-hover-color: {{colors.surface_container_high.default.hex}} !important;
+    --newtab-element-active-color: {{colors.surface_container_highest.default.hex}} !important;
+    --newtab-button-background: {{colors.surface_container.default.hex}} !important;
+    --newtab-button-hover-background: {{colors.surface_container_high.default.hex}} !important;
+    --newtab-button-active-background: {{colors.surface_container_highest.default.hex}} !important;
+    --newtab-button-text: {{colors.on_surface.default.hex}} !important;
+    --newtab-button-static-background: {{colors.surface_container.default.hex}} !important;
+    --newtab-button-static-hover-background: {{colors.surface_container_high.default.hex}} !important;
+    --newtab-button-static-active-background: {{colors.surface_container_highest.default.hex}} !important;
+    --newtab-weather-background-color: rgba({{colors.surface_container.default.red}}, {{colors.surface_container.default.green}}, {{colors.surface_container.default.blue}}, 0.85) !important;
+    --newtab-wordmark-color: {{colors.on_surface.default.hex}} !important;
+    --newtab-status-error: {{colors.error.default.hex}} !important;
+  }
+}
+
+@-moz-document url-prefix("about:firefoxview") {
+  :root {
+    --newtab-background-color: {{colors.background.default.hex}} !important;
+    --newtab-background-color-secondary: {{colors.surface_container.default.hex}} !important;
+    --newtab-text-primary-color: {{colors.on_surface.default.hex}} !important;
+    --newtab-primary-action-background: {{colors.primary.default.hex}} !important;
+    --fxview-background-color: {{colors.background.default.hex}} !important;
+    --fxview-background-color-secondary: {{colors.surface_container.default.hex}} !important;
+    --fxview-element-background-hover: {{colors.surface_container_high.default.hex}} !important;
+    --fxview-element-background-active: {{colors.surface_container_highest.default.hex}} !important;
+    --fxview-text-primary-color: {{colors.on_surface.default.hex}} !important;
+    --fxview-text-color-hover: {{colors.on_surface.default.hex}} !important;
+    --fxview-primary-action-background: {{colors.primary.default.hex}} !important;
+  }
+
+}
+
+
+
+@-moz-document url-prefix("about:checkerboard") {
+  body {
+    background-color: var(--background-color-canvas) !important;
+  }
+
+  #enabled {
+    color: {{colors.error.default.hex}} !important;
+  }
+
+  #enabled.enabled {
+    color: {{colors.primary.default.hex}} !important;
+  }
+
+  table th,
+  table td,
+  #canvas,
+  #active {
+    border-color: {{colors.surface_container_highest.default.hex}} !important;
+  }
+}
+
+@-moz-document url-prefix("about:reader") {
+  :root {
+    --dark-theme-background: {{colors.background.default.hex}} !important;
+    --dark-theme-foreground: {{colors.on_background.default.hex}} !important;
+    --primary-color: {{colors.primary.default.hex}} !important;
+    --icon-fill: {{colors.on_surface_variant.default.hex}} !important;
+  }
+
+  body.dark {
+    --primary-color: {{colors.primary.default.hex}} !important;
+    --toolbar-button-background-hover: {{colors.surface_container_high.default.hex}} !important;
+    --toolbar-button-background-active: {{colors.surface_container_highest.default.hex}} !important;
+    --popup-background: {{colors.surface_container_high.default.hex}} !important;
+    --popup-button-background: {{colors.surface_container_high.default.hex}} !important;
+    --selected-background: rgba({{colors.primary.default.red}}, {{colors.primary.default.green}}, {{colors.primary.default.blue}}, 0.3) !important;
+  }
+}
+
+@-moz-document url-prefix("about:addons"),
+               url-prefix("chrome://mozapps/content/extensions/") {
+  panel-item[action="preferences"] {
+    --panel-item-icon: url("chrome://browser/skin/zen-icons/settings.svg");
+  }
+
+  panel-item[action="expand"] {
+    --panel-item-icon: url("chrome://browser/skin/zen-icons/manage.svg");
+  }
+}
+
+@-moz-document url-prefix("about:processes") {
+  .cpu {
+    --bar-color: {{colors.primary_container.default.hex}} !important;
+  }
+}
+
+@-moz-document regexp("resource://pdf\\.js/web/viewer\\.html.*"),
+               regexp(".*\\.pdf($|[?#].*)") {
+  :root {
+    --toolbar-bg-color: {{colors.surface_container.default.hex}} !important;
+    --sidebar-toolbar-bg-color: {{colors.surface_container.default.hex}} !important;
+    --sidebar-narrow-bg-color: {{colors.surface_container.default.hex}} !important;
+    --toolbar-border-color: {{colors.surface_container_highest.default.hex}} !important;
+    --scrollbar-bg-color: {{colors.surface_container_highest.default.hex}} !important;
+    --scrollbar-color: {{colors.surface_container_highest.default.hex}} !important;
+    --signature-bg: {{colors.surface_container_high.default.hex}} !important;
+    --primary-color: {{colors.primary.default.hex}} !important;
+    --doorhanger-bg-color: {{colors.surface_container.default.hex}} !important;
+    --doorhanger-border-color: {{colors.surface_container_highest.default.hex}} !important;
+    --progressBar-color: {{colors.primary.default.hex}} !important;
+    --separator-color: {{colors.surface_container_highest.default.hex}} !important;
+    --link-color: {{colors.primary.default.hex}} !important;
+    --comment-count-bg-color: {{colors.primary_container.default.hex}} !important;
+    --field-bg-color: {{colors.surface_container_high.default.hex}} !important;
+    --field-border-color: {{colors.surface_container_highest.default.hex}} !important;
+    --button-background-color: {{colors.surface_container_high.default.hex}} !important;
+    --button-background-color-hover: {{colors.surface_container_highest.default.hex}} !important;
+    --button-background-color-active: {{colors.surface_container_highest.default.hex}} !important;
+    --focus-outline-color: {{colors.primary.default.hex}} !important;
+    --focus-ring-color: {{colors.primary.default.hex}} !important;
+    --focus-ring-outline: var(--focus-outline-width, 2px) solid {{colors.primary.default.hex}} !important;
+    --focus-outline: var(--focus-outline-width, 2px) solid {{colors.primary.default.hex}} !important;
+    --hover-filter: none !important;
+    --menu-border-color: {{colors.surface_container_high.default.hex}} !important;
+    --menuitem-hover-bg: {{colors.surface_container_high.default.hex}} !important;
+    --menuitem-focus-bg: {{colors.surface_container_high.default.hex}} !important;
+    --body-bg-color: {{colors.background.default.hex}} !important;
+    --image-hover-border-color: {{colors.primary.default.hex}} !important;
+    --treeitem-bg-color: {{colors.surface_container_high.default.hex}} !important;
+    --treeitem-selected-bg-color: {{colors.primary.default.hex}} !important;
+    --editor-toolbar-bg-color: {{colors.surface_container_high.default.hex}} !important;
+    --doorhanger-separator-color: {{colors.surface_container_highest.default.hex}} !important;
+    --comment-button-focus-border-color: {{colors.surface_container_highest.default.hex}} !important;
+    --icon-color-success: {{colors.primary.default.hex}} !important;
+    --color-accent-primary: {{colors.primary.default.hex}} !important;
+    --color-accent-primary-selected: {{colors.primary.default.hex}} !important;
+    --text-color-accent-primary-selected: {{colors.on_primary.default.hex}} !important;
+    --sidebar-bg-color: {{colors.surface_container.default.hex}} !important;
+    --image-current-border-color: {{colors.primary.default.hex}} !important;
+    --image-current-page-number-fg: {{colors.on_primary.default.hex}} !important;
+    --new-badge-bg: {{colors.primary.default.hex}} !important;
+    --new-badge-color: {{colors.on_primary.default.hex}} !important;
+  }
+}
+
+#viewsManager {
+  --sidebar-bg-color: {{colors.surface_container.default.hex}} !important;
+  --image-current-border-color: {{colors.primary.default.hex}} !important;
+  --image-current-page-number-bg: {{colors.primary.default.hex}} !important;
+  --image-current-page-number-fg: {{colors.on_primary.default.hex}} !important;
+  --button-focus-outline-color: {{colors.primary.default.hex}} !important;
+  --image-border-color: {{colors.surface_container_highest.default.hex}} !important;
+  --image-hover-border-color: {{colors.primary.default.hex}} !important;
+  --image-page-number-bg: {{colors.surface_container_high.default.hex}} !important;
+  --header-bg: {{colors.surface_container.default.hex}} !important;
+}
+
+:root {
+  --menu-bg: {{colors.surface_container.default.hex}} !important;
+}
+
+.popupMenu {
+  --menu-bg: {{colors.surface_container.default.hex}} !important;
+}
+
+
+.popupMenu {
+  background-color: {{colors.surface_container.default.hex}} !important;
+}
+
+.editToolbar {
+  --editor-toolbar-bg-color: {{colors.surface_container.default.hex}} !important;
+  background-color: {{colors.surface_container.default.hex}} !important;
+}
+
+#commentManagerDialog {
+  --comment-bg-color: {{colors.surface_container_high.default.hex}} !important;
+}
+
+.popupMenu,
+.editorParamsToolbar,
+.doorHangerRight {
+  background-color: {{colors.surface_container.default.hex}} !important;
+}
+
+#editorCommentsSidebar {
+  --comment-bg-color: {{colors.surface_container_high.default.hex}} !important;
+}
+
+#editorCommentsSidebarCount {
+  background-color: {{colors.primary_container.default.hex}} !important;
+  color: {{colors.on_primary_container.default.hex}} !important;
+}
+
+.editorParamsSlider::-moz-range-progress,
+.editorParamsSlider::-moz-range-thumb {
+  background-color: {{colors.primary.default.hex}} !important;
+}
+
+.editorParamsSlider::-moz-range-track {
+  background-color: {{colors.surface_container_highest.default.hex}} !important;
+}
+
+dialog button.primary,
+dialog .primaryButton {
+  background-color: {{colors.primary.default.hex}} !important;
+  border-color: {{colors.primary.default.hex}} !important;
+  color: {{colors.on_primary.default.hex}} !important;
+}
+
+dialog button.primary:hover,
+dialog .primaryButton:hover,
+dialog button.primary:active,
+dialog .primaryButton:active {
+  background-color: color-mix(in srgb, {{colors.primary.default.hex}} 88%, white 12%) !important;
+}
+
+dialog input:not([type="range"]):not([type="color"]):not([type="checkbox"]):not([type="radio"]),
+dialog textarea {
+  background-color: {{colors.surface_container_high.default.hex}} !important;
+}
+
+.dialog {
+  --dialog-bg-color: {{colors.surface_container.default.hex}} !important;
+  background-color: {{colors.surface_container.default.hex}} !important;
+}
+
+#editorCommentsSidebar a {
+  color: {{colors.primary.default.hex}} !important;
+}
+
+@-moz-document url-prefix("about:downloads") {
+  /* Icons are external theme SVGs (moz-icon rasterization drops
+     context-fill), so silhouette them black on the selected row
+     where the row text is on_primary. */
+  richlistitem[selected] .downloadTypeIcon {
+    filter: brightness(0) !important;
+  }
+}
+
+@-moz-document url("about:compat") {
+  body {
+    background-color: {{colors.background.default.hex}} !important;
+    color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+  }
+
+  section,
+  article {
+    border-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.15) !important;
+  }
+
+  button {
+    background-color: {{colors.surface_container_high.default.hex}} !important;
+  }
+
+  .tab.active {
+    color: {{colors.primary.default.hex}} !important;
+    border-block-end-color: {{colors.primary.default.hex}} !important;
+  }
+}
+
+@-moz-document url("about:profiles"),
+               url-prefix("about:support") {
+  th {
+    color: {{colors.on_surface.default.hex}} !important;
+  }
+}
+
+@-moz-document regexp("resource://pdf\\.js/web/viewer\\.html.*"),
+               regexp(".*\\.pdf($|[?#].*)") {
+  dialog input[type="checkbox"],
+  #thumbnailsView input[type="checkbox"] {
+    accent-color: {{colors.primary.default.hex}} !important;
+  }
+
+#thumbnailsView input[type="checkbox"] {
+  appearance: none !important;
+  background-color: {{colors.surface_container_highest.default.hex}} !important;
+  border: 1.5px solid color-mix(in srgb, {{colors.on_surface.default.hex}} 70%, transparent) !important;
+  border-radius: 4px !important;
+}
+
+#thumbnailsView input[type="checkbox"]:checked {
+  background-color: {{colors.primary.default.hex}} !important;
+  border-color: {{colors.primary.default.hex}} !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%20fill='none'%20stroke='context-stroke'%20stroke-width='2.4'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M3%208.5l3.2%203L13%204.5'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 13px !important;
+  -moz-context-properties: stroke !important;
+  stroke: {{colors.on_primary.default.hex}} !important;
+}
+}
+
+@-moz-document regexp("resource://pdf\\.js/web/viewer\\.html.*"),
+               regexp(".*\\.pdf($|[?#].*)") {
+  #scaleSelect {
+    background-color: {{colors.surface_container_high.default.hex}} !important;
+    border-color: {{colors.surface_container_highest.default.hex}} !important;
+  }
+}
+
+@-moz-document regexp("resource://pdf\\.js/web/viewer\\.html.*"),
+               regexp(".*\\.pdf($|[?#].*)") {
+  #addSignatureActionContainer > [role="tabpanel"] {
+    background-color: {{colors.surface_container_high.default.hex}} !important;
+  }
+}
+
+@-moz-document regexp("resource://pdf\\.js/web/viewer\\.html.*"),
+               regexp(".*\\.pdf($|[?#].*)") {
+  :focus-visible {
+    outline-color: {{colors.primary.default.hex}} !important;
+  }
+}
+
+@-moz-document url-prefix("devtools://"),
+               url-prefix("chrome://devtools/"),
+               url-prefix("about:devtools") {
+  :root {
+    --theme-body-background: {{colors.surface.default.hex}} !important;
+    --theme-sidebar-background: {{colors.surface_container_low.default.hex}} !important;
+    --theme-tab-toolbar-background: {{colors.surface_container_lowest.default.hex}} !important;
+    --theme-toolbar-background: {{colors.surface_container_low.default.hex}} !important;
+    --theme-toolbar-alternate-background: {{colors.surface_container_low.default.hex}} !important;
+    --tab-line-selected-color: {{colors.primary.default.hex}} !important;
+    --theme-selection-background: {{colors.primary_container.default.hex}} !important;
+    --theme-selection-color: {{colors.on_primary_container.default.hex}} !important;
+    --theme-icon-checked-color: {{colors.primary.default.hex}} !important;
+    --theme-toolbar-selected-color: {{colors.primary.default.hex}} !important;
+    --rule-header-background-color: {{colors.surface_container_low.default.hex}} !important;
+    --theme-popup-background: {{colors.surface_container_high.default.hex}} !important;
+    --theme-popup-color: {{colors.on_surface.default.hex}} !important;
+    --theme-popup-border-color: {{colors.surface_container_highest.default.hex}} !important;
+    --theme-popup-hover-background: {{colors.surface_container_highest.default.hex}} !important;
+    --theme-body-alternate-emphasized-background: {{colors.surface_container_high.default.hex}} !important;
+    --theme-link-color: {{colors.primary.default.hex}} !important;
+    --theme-internal-link-color: {{colors.primary.default.hex}} !important;
+    --theme-select-background: {{colors.surface_container_highest.default.hex}} !important;
+    --theme-select-color: {{colors.on_surface.default.hex}} !important;
+    --theme-select-hover-border-color: {{colors.primary.default.hex}} !important;
+    --toolbarbutton-background: {{colors.surface_container_highest.default.hex}} !important;
+    --toolbarbutton-hover-background: {{colors.surface_container_high.default.hex}} !important;
+    --toolbarbutton-hover-color: {{colors.on_surface.default.hex}} !important;
+    --toolbarbutton-checked-background: {{colors.surface_container_high.default.hex}} !important;
+    --table-selection-background-hover: {{colors.surface_container_high.default.hex}} !important;
+    --table-selection-inline-icons-background-hover: {{colors.surface_container_high.default.hex}} !important;
+    --theme-selection-background-hover: {{colors.surface_container_high.default.hex}} !important;
+    --theme-highlight-blue: {{colors.primary.default.hex}} !important;
+    --theme-toolbarbutton-checked-color: {{colors.primary.default.hex}} !important;
+    --theme-focus-outline-color: {{colors.primary.default.hex}} !important;
+    --console-repeat-bubble-background: {{colors.primary_container.default.hex}} !important;
+    --theme-warning-background: {{colors.secondary_container.default.hex}} !important;
+    --theme-warning-color: {{colors.on_secondary_container.default.hex}} !important;
+    --theme-error-background: {{colors.error_container.default.hex}} !important;
+    --theme-error-color: {{colors.on_error_container.default.hex}} !important;
+  }
+}
+
+@-moz-document url-prefix("devtools://"),
+               url-prefix("chrome://devtools/"),
+               url-prefix("about:devtools") {
+  .perf-photon-button-primary {
+    background-color: {{colors.primary.default.hex}} !important;
+    color: {{colors.on_primary.default.hex}} !important;
+  }
+
+  .perf-photon-button-primary:hover:not([disabled]),
+  .perf-photon-button-primary:hover:active:not([disabled]) {
+    background-color: {{colors.primary_container.default.hex}} !important;
+  }
+}
+
+@-moz-document url-prefix("devtools://"),
+               url-prefix("chrome://devtools/"),
+               url-prefix("about:devtools") {
+  .devtools-toolbar-select {
+    background-color: {{colors.surface_container_highest.default.hex}} !important;
+    color: {{colors.on_surface.default.hex}} !important;
+  }
+}
+
+@-moz-document url-prefix("devtools://"),
+               url-prefix("chrome://devtools/"),
+               url-prefix("about:devtools") {
+  .devtools-toolbar input[type="checkbox"],
+  .devtools-toolbar input[type="radio"] {
+    appearance: none !important;
+    width: var(--checkbox-size, 16px) !important;
+    height: var(--checkbox-size, 16px) !important;
+    margin-inline-end: 8px !important;
+    vertical-align: middle;
+    background-color: {{colors.background.default.hex}} !important;
+    border: 1.5px solid color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 55%, {{colors.surface_container.default.hex}}) !important;
+    cursor: pointer;
+  }
+
+  .devtools-toolbar input[type="checkbox"] {
+    border-radius: 4px !important;
+  }
+
+  .devtools-toolbar input[type="radio"] {
+    border-radius: 50% !important;
+  }
+
+  .devtools-toolbar input[type="checkbox"]:hover,
+  .devtools-toolbar input[type="radio"]:hover {
+    border-color: {{colors.primary.default.hex}} !important;
+  }
+
+  .devtools-toolbar input[type="checkbox"]:checked {
+    background-color: {{colors.primary.default.hex}} !important;
+    border-color: {{colors.primary.default.hex}} !important;
+  }
+
+  .devtools-toolbar input[type="checkbox"]:checked::after {
+    content: "" !important;
+    display: block !important;
+    width: 5px !important;
+    height: 9px !important;
+    margin: 1px auto 0 !important;
+    border: solid {{colors.on_primary.default.hex}} !important;
+    border-width: 0 2px 2px 0 !important;
+    transform: rotate(45deg) !important;
+  }
+
+  .devtools-toolbar input[type="radio"]:checked {
+    background-color: {{colors.primary.default.hex}} !important;
+    border-color: {{colors.primary.default.hex}} !important;
+  }
+}
+
+@-moz-document regexp("view-source:.*") {
+  :root {
+    background-color: {{colors.surface.default.hex}} !important;
+  }
+
+  .start-tag,
+  .end-tag {
+    color: {{colors.error.default.hex}} !important;
+  }
+
+  .comment,
+  .doctype,
+  .markupdeclaration {
+    color: {{colors.on_surface_variant.default.hex}} !important;
+  }
+
+  .cdata,
+  .pi {
+    color: {{colors.secondary.default.hex}} !important;
+  }
+
+  .attribute-value,
+  .entity {
+    color: {{colors.primary.default.hex}} !important;
+  }
+
+  .error {
+    background-color: rgba({{colors.error.default.red}}, {{colors.error.default.green}}, {{colors.error.default.blue}}, 0.3) !important;
+    text-decoration-color: {{colors.error.default.hex}} !important;
+  }
+
+  span[id]::before {
+    color: {{colors.on_surface_variant.default.hex}} !important;
+  }
+}
+
+@-moz-document url-prefix("about:support") {
+  :root {
+    --codec-bg-header: {{colors.surface_container_highest.default.hex}} !important;
+    --codec-bg-supported-even: {{colors.tertiary_container.default.hex}} !important;
+    --codec-bg-supported-odd: color-mix(in srgb, {{colors.tertiary_container.default.hex}} 72%, {{colors.surface_container_high.default.hex}}) !important;
+    --codec-bg-unsupported-even: color-mix(in srgb, {{colors.error_container.default.hex}} 55%, {{colors.surface_container_high.default.hex}}) !important;
+    --codec-bg-unsupported-odd: color-mix(in srgb, {{colors.error_container.default.hex}} 42%, {{colors.surface_container_high.default.hex}}) !important;
+    --codec-text-supported: {{colors.on_tertiary_container.default.hex}} !important;
+    --codec-text-unsupported: {{colors.on_error_container.default.hex}} !important;
   }
 }
