@@ -1101,3 +1101,12 @@ dialog textarea {
     background-color: {{colors.primary_container.default.hex}} !important;
   }
 }
+
+@-moz-document url-prefix("devtools://"),
+               url-prefix("chrome://devtools/"),
+               url-prefix("about:devtools") {
+  .devtools-toolbar-select {
+    background-color: {{colors.surface_container_highest.default.hex}} !important;
+    color: {{colors.on_surface.default.hex}} !important;
+  }
+}
