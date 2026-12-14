@@ -1056,7 +1056,8 @@ dialog textarea {
   color: {{colors.on_surface.default.hex}} !important;
 }
 
-@-moz-document url-prefix("devtools://") {
+@-moz-document url-prefix("devtools://"),
+               url-prefix("chrome://devtools/") {
   :root {
     --theme-body-background: {{colors.surface.default.hex}} !important;
     --theme-sidebar-background: {{colors.surface_container_low.default.hex}} !important;
