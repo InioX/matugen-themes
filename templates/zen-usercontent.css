@@ -680,3 +680,39 @@ dialog textarea {
     border-color: {{colors.primary.default.hex}} !important;
   }
 }
+
+@-moz-document regexp("view-source:.*") {
+  :root {
+    background-color: {{colors.surface.default.hex}} !important;
+  }
+
+  .start-tag,
+  .end-tag {
+    color: {{colors.error.default.hex}} !important;
+  }
+
+  .comment,
+  .doctype,
+  .markupdeclaration {
+    color: {{colors.on_surface_variant.default.hex}} !important;
+  }
+
+  .cdata,
+  .pi {
+    color: {{colors.secondary.default.hex}} !important;
+  }
+
+  .attribute-value,
+  .entity {
+    color: {{colors.primary.default.hex}} !important;
+  }
+
+  .error {
+    background-color: rgba({{colors.error.default.red}}, {{colors.error.default.green}}, {{colors.error.default.blue}}, 0.3) !important;
+    text-decoration-color: {{colors.error.default.hex}} !important;
+  }
+
+  span[id]::before {
+    color: {{colors.on_surface_variant.default.hex}} !important;
+  }
+}
