@@ -228,7 +228,8 @@
     --color-accent-primary-active: {{colors.primary.default.hex}} !important;
     --table-background-color: {{colors.surface_container.default.hex}} !important;
     --table-row-background-color-alternate: {{colors.surface_container.default.hex}} !important;
-    --table-header-text-color: {{colors.on_primary.default.hex}} !important;
+    --table-header-background-color: {{colors.surface_container_high.default.hex}} !important;
+    --table-header-text-color: {{colors.on_surface.default.hex}} !important;
     --background-color-box-info: {{colors.surface_container_high.default.hex}} !important;
   }
 
@@ -513,7 +514,7 @@ dialog textarea {
 @-moz-document url("about:profiles"),
                url-prefix("about:support") {
   th {
-    color: {{colors.on_primary.default.hex}} !important;
+    color: {{colors.on_surface.default.hex}} !important;
   }
 }
 
