@@ -721,11 +721,11 @@ dialog textarea {
 @-moz-document url-prefix("about:support") {
   :root {
     --codec-bg-header: {{colors.surface_container_highest.default.hex}} !important;
-    --codec-bg-supported-even: {{colors.primary_container.default.hex}} !important;
-    --codec-bg-supported-odd: color-mix(in srgb, {{colors.primary_container.default.hex}} 72%, {{colors.surface_container_high.default.hex}}) !important;
+    --codec-bg-supported-even: {{colors.tertiary_container.default.hex}} !important;
+    --codec-bg-supported-odd: color-mix(in srgb, {{colors.tertiary_container.default.hex}} 72%, {{colors.surface_container_high.default.hex}}) !important;
     --codec-bg-unsupported-even: color-mix(in srgb, {{colors.error_container.default.hex}} 55%, {{colors.surface_container_high.default.hex}}) !important;
     --codec-bg-unsupported-odd: color-mix(in srgb, {{colors.error_container.default.hex}} 42%, {{colors.surface_container_high.default.hex}}) !important;
-    --codec-text-supported: {{colors.on_primary_container.default.hex}} !important;
+    --codec-text-supported: {{colors.on_tertiary_container.default.hex}} !important;
     --codec-text-unsupported: {{colors.on_error_container.default.hex}} !important;
   }
 }
