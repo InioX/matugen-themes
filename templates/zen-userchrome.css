@@ -1126,3 +1126,7 @@ dialog textarea {
   background-color: transparent !important;
   --toolbarbutton-icon-fill: {{colors.on_primary.default.hex}} !important;
 }
+
+.browserContainer.responsive-mode {
+  --rdm-background-color: {{colors.surface_container_low.default.hex}} !important;
+}
