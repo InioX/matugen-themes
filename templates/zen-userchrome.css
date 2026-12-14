@@ -895,6 +895,7 @@ menupopup menuitem[aria-expanded="true"]:not([disabled]) .menu-iconic-text::afte
     --focus-ring-color: {{colors.primary.default.hex}} !important;
     --focus-ring-outline: var(--focus-outline-width, 2px) solid {{colors.primary.default.hex}} !important;
     --focus-outline: var(--focus-outline-width, 2px) solid {{colors.primary.default.hex}} !important;
+    --hover-filter: none !important;
     --menu-border-color: {{colors.surface_container_high.default.hex}} !important;
     --menuitem-hover-bg: {{colors.surface_container_high.default.hex}} !important;
     --menuitem-focus-bg: {{colors.surface_container_high.default.hex}} !important;
