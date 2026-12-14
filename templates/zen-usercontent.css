@@ -557,6 +557,7 @@ dialog textarea {
   }
 }
 
-::-moz-page-sequence {
+::-moz-page-sequence,
+*|*::-moz-page-sequence {
   background: {{colors.surface_container_low.default.hex}} !important;
 }

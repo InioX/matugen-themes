@@ -1047,6 +1047,7 @@ dialog textarea {
   background-color: {{colors.surface_container_low.default.hex}} !important;
 }
 
-::-moz-page-sequence {
+::-moz-page-sequence,
+*|*::-moz-page-sequence {
   background: {{colors.surface_container_low.default.hex}} !important;
 }
