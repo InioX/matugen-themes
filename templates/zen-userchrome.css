@@ -1059,3 +1059,7 @@ dialog textarea {
 :root {
   --icon-color-critical: {{colors.error.default.hex}} !important;
 }
+
+.pointerlockfswarning[data-identity="unknownIdentity"]::before {
+  stroke: {{colors.on_surface_variant.default.hex}} !important;
+}
