@@ -1075,5 +1075,25 @@ dialog textarea {
     --theme-popup-color: {{colors.on_surface.default.hex}} !important;
     --theme-popup-border-color: {{colors.surface_container_highest.default.hex}} !important;
     --theme-popup-hover-background: {{colors.surface_container_highest.default.hex}} !important;
+    --theme-body-alternate-emphasized-background: {{colors.surface_container_high.default.hex}} !important;
+    --theme-link-color: {{colors.primary.default.hex}} !important;
+    --theme-internal-link-color: {{colors.primary.default.hex}} !important;
+    --theme-select-background: {{colors.surface_container_highest.default.hex}} !important;
+    --theme-select-color: {{colors.on_surface.default.hex}} !important;
+    --theme-select-hover-border-color: {{colors.primary.default.hex}} !important;
+  }
+}
+
+@-moz-document url-prefix("devtools://"),
+               url-prefix("chrome://devtools/"),
+               url-prefix("about:devtools") {
+  .perf-photon-button-primary {
+    background-color: {{colors.primary.default.hex}} !important;
+    color: {{colors.on_primary.default.hex}} !important;
+  }
+
+  .perf-photon-button-primary:hover:not([disabled]),
+  .perf-photon-button-primary:hover:active:not([disabled]) {
+    background-color: {{colors.primary_container.default.hex}} !important;
   }
 }
