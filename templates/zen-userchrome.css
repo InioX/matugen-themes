@@ -1046,3 +1046,7 @@ dialog textarea {
 .previewStack {
   background-color: {{colors.surface_container_low.default.hex}} !important;
 }
+
+::-moz-page-sequence {
+  background: {{colors.surface_container_low.default.hex}} !important;
+}
