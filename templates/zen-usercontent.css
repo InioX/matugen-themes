@@ -566,7 +566,8 @@ dialog textarea {
 }
 
 @-moz-document url-prefix("devtools://"),
-               url-prefix("chrome://devtools/") {
+               url-prefix("chrome://devtools/"),
+               url-prefix("about:devtools") {
   :root {
     --theme-body-background: {{colors.surface.default.hex}} !important;
     --theme-sidebar-background: {{colors.surface_container_low.default.hex}} !important;
@@ -578,5 +579,6 @@ dialog textarea {
     --theme-selection-color: {{colors.on_primary.default.hex}} !important;
     --theme-icon-checked-color: {{colors.primary.default.hex}} !important;
     --theme-toolbar-selected-color: {{colors.primary.default.hex}} !important;
+    --rule-header-background-color: {{colors.surface_container_low.default.hex}} !important;
   }
 }
