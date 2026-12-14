@@ -619,3 +619,53 @@ dialog textarea {
     color: {{colors.on_surface.default.hex}} !important;
   }
 }
+
+@-moz-document url-prefix("devtools://"),
+               url-prefix("chrome://devtools/"),
+               url-prefix("about:devtools") {
+  .devtools-toolbar input[type="checkbox"],
+  .devtools-toolbar input[type="radio"] {
+    appearance: none !important;
+    width: var(--checkbox-size, 16px) !important;
+    height: var(--checkbox-size, 16px) !important;
+    margin-inline-end: 8px !important;
+    vertical-align: middle;
+    background-color: {{colors.background.default.hex}} !important;
+    border: 1.5px solid color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 55%, {{colors.surface_container.default.hex}}) !important;
+    cursor: pointer;
+  }
+
+  .devtools-toolbar input[type="checkbox"] {
+    border-radius: 4px !important;
+  }
+
+  .devtools-toolbar input[type="radio"] {
+    border-radius: 50% !important;
+  }
+
+  .devtools-toolbar input[type="checkbox"]:hover,
+  .devtools-toolbar input[type="radio"]:hover {
+    border-color: {{colors.primary.default.hex}} !important;
+  }
+
+  .devtools-toolbar input[type="checkbox"]:checked {
+    background-color: {{colors.primary.default.hex}} !important;
+    border-color: {{colors.primary.default.hex}} !important;
+  }
+
+  .devtools-toolbar input[type="checkbox"]:checked::after {
+    content: "" !important;
+    display: block !important;
+    width: 5px !important;
+    height: 9px !important;
+    margin: 1px auto 0 !important;
+    border: solid {{colors.on_primary.default.hex}} !important;
+    border-width: 0 2px 2px 0 !important;
+    transform: rotate(45deg) !important;
+  }
+
+  .devtools-toolbar input[type="radio"]:checked {
+    background-color: {{colors.primary.default.hex}} !important;
+    border-color: {{colors.primary.default.hex}} !important;
+  }
+}
