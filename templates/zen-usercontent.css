@@ -458,6 +458,13 @@ dialog .primaryButton {
   color: {{colors.on_primary.default.hex}} !important;
 }
 
+dialog button.primary:hover,
+dialog .primaryButton:hover,
+dialog button.primary:active,
+dialog .primaryButton:active {
+  background-color: color-mix(in srgb, {{colors.primary.default.hex}} 88%, white 12%) !important;
+}
+
 dialog input:not([type="range"]):not([type="color"]):not([type="checkbox"]):not([type="radio"]),
 dialog textarea {
   background-color: {{colors.surface_container_high.default.hex}} !important;
