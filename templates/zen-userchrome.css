@@ -1042,3 +1042,7 @@ dialog textarea {
     outline-color: {{colors.primary.default.hex}} !important;
   }
 }
+
+.previewStack {
+  background-color: {{colors.surface_container_low.default.hex}} !important;
+}
