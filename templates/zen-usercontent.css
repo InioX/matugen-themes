@@ -454,6 +454,7 @@
 dialog button.primary,
 dialog .primaryButton {
   background-color: {{colors.primary.default.hex}} !important;
+  border-color: {{colors.primary.default.hex}} !important;
   color: {{colors.on_primary.default.hex}} !important;
 }
 
