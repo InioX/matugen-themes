@@ -1085,6 +1085,10 @@ dialog textarea {
     --toolbarbutton-hover-background: {{colors.surface_container_high.default.hex}} !important;
     --toolbarbutton-hover-color: {{colors.on_surface.default.hex}} !important;
     --toolbarbutton-checked-background: {{colors.surface_container_high.default.hex}} !important;
+    --table-selection-background-hover: {{colors.surface_container_high.default.hex}} !important;
+    --table-selection-inline-icons-background-hover: {{colors.surface_container_high.default.hex}} !important;
+    --theme-selection-background-hover: {{colors.surface_container_high.default.hex}} !important;
+    --theme-highlight-blue: {{colors.primary.default.hex}} !important;
   }
 }
 
