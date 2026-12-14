@@ -1121,3 +1121,8 @@ dialog textarea {
     color: {{colors.on_surface.default.hex}} !important;
   }
 }
+
+.zen-toast button {
+  background-color: transparent !important;
+  --toolbarbutton-icon-fill: {{colors.on_primary.default.hex}} !important;
+}
